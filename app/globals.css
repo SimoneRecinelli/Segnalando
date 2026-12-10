@@ -216,3 +216,44 @@ a {
   color: var(--blu);
   font-weight: 700;
 }
+
+/* Backoffice */
+.barra {
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+  padding: 0.6rem 1.25rem;
+  background: #eaf0fb;
+  border-bottom: 1px solid var(--bordo);
+}
+
+.barra a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.barra .link {
+  margin-left: auto;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: var(--blu);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.filtri {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  margin: 1rem 0 0.5rem;
+}
+
+.riga-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  text-decoration: none;
+  color: var(--testo);
+}

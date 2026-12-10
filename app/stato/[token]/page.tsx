@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { asc, eq } from "drizzle-orm";
 import { getDb } from "@/lib/db";
-import { cambiStato, segnalazioni } from "@/lib/schema";
+import { cambiStato, pagamenti, segnalazioni } from "@/lib/schema";
 import { sha256 } from "@/lib/crypto";
+import { salvaDatiPagamento } from "./azioni";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -19,8 +20,15 @@ const STATI = [
   ["pagato", "Pagato"],
 ] as const;
 
-export default async function PaginaStato({ params }: { params: Promise<{ token: string }> }) {
+export default async function PaginaStato({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ token: string }>;
+  searchParams: Promise<{ errore?: string }>;
+}) {
   const { token } = await params;
+  const { errore } = await searchParams;
   // Il token e' di 32 byte in base64url: 43 caratteri.
   if (!/^[A-Za-z0-9_-]{43}$/.test(token)) notFound();
 
@@ -32,14 +40,17 @@ export default async function PaginaStato({ params }: { params: Promise<{ token:
     .limit(1);
   if (!s) notFound();
 
-  const storico = await db
-    .select()
-    .from(cambiStato)
-    .where(eq(cambiStato.segnalazioneId, s.id))
-    .orderBy(asc(cambiStato.data));
+  const [storico, righePagamento] = await Promise.all([
+    db.select().from(cambiStato).where(eq(cambiStato.segnalazioneId, s.id)).orderBy(asc(cambiStato.data)),
+    db.select().from(pagamenti).where(eq(pagamenti.segnalazioneId, s.id)).limit(1),
+  ]);
+  const pag = righePagamento[0];
 
   const indiceCorrente = STATI.findIndex(([chiave]) => chiave === s.stato);
   const data = (d: Date) => d.toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" });
+
+  const servonoDatiPagamento = s.stato === "atto_firmato" && Boolean(pag?.richiestoIl) && !pag?.ibanCifrato;
+  const datiPagamentoRicevuti = s.stato === "atto_firmato" && Boolean(pag?.ibanCifrato);
 
   return (
     <>
@@ -70,6 +81,45 @@ export default async function PaginaStato({ params }: { params: Promise<{ token:
           <small>Il compenso è pagato solo ad atto concluso.</small>
         </p>
       )}
+
+      {servonoDatiPagamento && (
+        <>
+          <h2>Dati per il pagamento</h2>
+          {errore && (
+            <p className="errore" role="alert">
+              {errore}
+            </p>
+          )}
+          <form action={salvaDatiPagamento.bind(null, token)} className="scheda">
+            <p className="avviso">
+              L&apos;intestatario deve essere la persona che ha fatto la segnalazione. Il dato viene conservato
+              cifrato.
+            </p>
+            <fieldset className="campo">
+              <legend>Come vuoi essere pagato</legend>
+              <label className="casella">
+                <input type="radio" name="metodo" value="bonifico" defaultChecked /> Bonifico
+              </label>
+              <label className="casella">
+                <input type="radio" name="metodo" value="paypal" /> PayPal
+              </label>
+            </fieldset>
+            <div className="campo">
+              <label htmlFor="intestatario">Nome e cognome dell&apos;intestatario</label>
+              <input id="intestatario" name="intestatario" type="text" required maxLength={120} />
+            </div>
+            <div className="campo">
+              <label htmlFor="dato">IBAN (o mail PayPal)</label>
+              <input id="dato" name="dato" type="text" required maxLength={60} autoComplete="off" />
+            </div>
+            <button type="submit" className="pulsante">
+              Invia i dati
+            </button>
+          </form>
+        </>
+      )}
+
+      {datiPagamentoRicevuti && <p className="avviso">Abbiamo ricevuto i tuoi dati di pagamento. Ti paghiamo a breve.</p>}
 
       {storico.length > 0 && (
         <>
