@@ -1,0 +1,21 @@
+export const VERSIONE_INFORMATIVA = "bozza-0.1";
+
+export const CODICE_VALIDO_MINUTI = 15;
+export const TENTATIVI_MASSIMI_CODICE = 5;
+export const LIMITE_CODICI_ORA = 5;
+
+// Mesi di conservazione dei dati del proprietario se la segnalazione non va avanti.
+// Nessun valore predefinito: va deciso (con un professionista) e impostato nell'ambiente.
+export function mesiConservazioneProprietario(): number {
+  const n = Number(process.env.MESI_CONSERVAZIONE_PROPRIETARIO);
+  if (!Number.isInteger(n) || n < 1 || n > 60) {
+    throw new Error("MESI_CONSERVAZIONE_PROPRIETARIO mancante o non valido");
+  }
+  return n;
+}
+
+export function aggiungiMesi(data: Date, mesi: number): Date {
+  const d = new Date(data);
+  d.setMonth(d.getMonth() + mesi);
+  return d;
+}

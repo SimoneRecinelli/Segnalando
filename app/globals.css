@@ -1,0 +1,218 @@
+:root {
+  --blu: #29477f;
+  --blu-scuro: #1e3560;
+  /* Secondario PROVVISORIO (arancione): da confermare. Solo per pulsante principale, compenso e avvisi importanti. */
+  --accent: #f2a33a;
+  --testo: #1f2937;
+  --testo-tenue: #4b5563;
+  --sfondo: #f7f8fb;
+  --bordo: #d5dae4;
+  --errore: #b42318;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-testo), system-ui, sans-serif;
+  color: var(--testo);
+  background: var(--sfondo);
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-titoli), system-ui, sans-serif;
+  color: var(--blu);
+  line-height: 1.2;
+}
+
+a {
+  color: var(--blu);
+}
+
+.testata {
+  background: var(--blu);
+  padding: 0.9rem 1.25rem;
+}
+
+.logo {
+  font-family: var(--font-titoli), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: #fff;
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.contenuto {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+.piede {
+  text-align: center;
+  padding: 1.5rem 1.25rem 2.5rem;
+  font-size: 0.9rem;
+}
+
+.pulsante {
+  display: inline-block;
+  border: 0;
+  border-radius: 0.6rem;
+  padding: 0.85rem 1.4rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  background: var(--accent);
+  color: var(--testo);
+}
+
+.pulsante.secondario {
+  background: #fff;
+  color: var(--blu);
+  border: 1px solid var(--blu);
+}
+
+.pulsante:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.scheda {
+  background: #fff;
+  border: 1px solid var(--bordo);
+  border-radius: 0.8rem;
+  padding: 1.1rem 1.2rem;
+  margin: 1rem 0;
+}
+
+.compenso {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--testo);
+  font-weight: 700;
+  border-radius: 0.5rem;
+  padding: 0.15rem 0.6rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin: 0.9rem 0;
+}
+
+.campo label,
+.campo legend {
+  font-weight: 600;
+}
+
+.campo input[type="text"],
+.campo input[type="email"],
+.campo input[type="tel"],
+.campo select,
+.campo textarea {
+  font: inherit;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--bordo);
+  border-radius: 0.5rem;
+  background: #fff;
+  color: var(--testo);
+}
+
+.campo .aiuto {
+  font-size: 0.88rem;
+  color: var(--testo-tenue);
+}
+
+.casella {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin: 0.5rem 0;
+}
+
+.casella input {
+  margin-top: 0.3rem;
+}
+
+.azioni {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 1.4rem;
+  flex-wrap: wrap;
+}
+
+.errore {
+  color: var(--errore);
+  background: #fef3f2;
+  border: 1px solid #fecdca;
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  margin: 0.8rem 0;
+}
+
+.avviso {
+  border-left: 4px solid var(--accent);
+  background: #fff8ec;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.3rem;
+  margin: 1rem 0;
+}
+
+.passi {
+  list-style: none;
+  display: flex;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+}
+
+.passi li {
+  flex: 1;
+  text-align: center;
+  padding: 0.4rem 0.2rem;
+  border-bottom: 3px solid var(--bordo);
+  color: var(--testo-tenue);
+}
+
+.passi li.attivo {
+  border-color: var(--blu);
+  color: var(--blu);
+  font-weight: 700;
+}
+
+.cronologia {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+}
+
+.cronologia li {
+  padding: 0.55rem 0.8rem;
+  border-left: 4px solid var(--bordo);
+  margin-bottom: 0.4rem;
+  color: var(--testo-tenue);
+}
+
+.cronologia li.fatto {
+  border-color: var(--blu);
+  color: var(--testo);
+}
+
+.cronologia li.corrente {
+  border-color: var(--blu);
+  background: #eaf0fb;
+  color: var(--blu);
+  font-weight: 700;
+}
