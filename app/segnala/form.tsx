@@ -119,6 +119,8 @@ export default function FormSegnalazione() {
   const [inCorso, setInCorso] = useState(false);
   const [codiceInviato, setCodiceInviato] = useState(false);
   const [tsToken, setTsToken] = useState("");
+  // Il gettone Turnstile vale una volta sola: dopo un tentativo fallito rimontiamo il widget per averne uno nuovo.
+  const [tsChiave, setTsChiave] = useState(0);
   const [esito, setEsito] = useState<{ linkStato: string; mailInviata: boolean } | null>(null);
 
   const imposta = <K extends keyof Dati>(chiave: K, valore: Dati[K]) =>
@@ -141,7 +143,11 @@ export default function FormSegnalazione() {
     setInCorso(true);
     const r = await chiama("/api/verifica", { email: d.email, turnstileToken: tsToken });
     setInCorso(false);
-    if (!r.ok) return setErrore(r.errore);
+    if (!r.ok) {
+      setTsToken("");
+      setTsChiave((k) => k + 1);
+      return setErrore(r.errore);
+    }
     setCodiceInviato(true);
   }
 
@@ -290,7 +296,7 @@ export default function FormSegnalazione() {
 
           {!codiceInviato && (
             <>
-              <Turnstile onToken={setTsToken} />
+              <Turnstile key={tsChiave} onToken={setTsToken} />
               <div className="azioni">
                 <button type="button" className="pulsante" disabled={inCorso || !d.email || !tsToken}
                   onClick={inviaCodice}>

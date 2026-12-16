@@ -9,5 +9,10 @@ export async function inviaMail(opzioni: { a: string; oggetto: string; testo: st
     headers: { Authorization: `Bearer ${chiave}`, "Content-Type": "application/json" },
     body: JSON.stringify({ from: mittente, to: [opzioni.a], subject: opzioni.oggetto, text: opzioni.testo }),
   });
-  if (!r.ok) throw new Error(`Invio mail fallito (HTTP ${r.status})`);
+  if (!r.ok) {
+    // Riportiamo il motivo dato da Resend, togliendo eventuali indirizzi mail per non scrivere dati personali nei log.
+    const dettaglio = await r.text().catch(() => "");
+    const pulito = dettaglio.replace(/[^\s"'<>]+@[^\s"'<>]+/g, "[mail]").slice(0, 300);
+    throw new Error(`Invio mail fallito (HTTP ${r.status}): ${pulito}`);
+  }
 }
