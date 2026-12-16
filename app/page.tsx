@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { Icona } from "./icone";
+import { IllustrazioneCasa } from "./illustrazione-casa";
 
 export default function Home() {
   return (
     <>
       <section className="hero">
+        <IllustrazioneCasa />
         <span className="badge">
           <Icona nome="spunta" /> Non serve un account
         </span>
