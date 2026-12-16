@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#29477F",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
 };
@@ -23,9 +23,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="it" className={`${inter.variable} ${grotesk.variable}`}>
       <body>
         <header className="testata">
-          <Link href="/" className="logo">
-            Segnalando<span>.it</span>
-          </Link>
+          <div className="testata-interno">
+            <Link href="/" className="logo">
+              Segnalando<span>.it</span>
+            </Link>
+          </div>
         </header>
         <main className="contenuto">{children}</main>
         <footer className="piede">

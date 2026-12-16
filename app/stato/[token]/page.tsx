@@ -5,6 +5,7 @@ import { getDb } from "@/lib/db";
 import { cambiStato, pagamenti, segnalazioni } from "@/lib/schema";
 import { sha256 } from "@/lib/crypto";
 import { salvaDatiPagamento } from "./azioni";
+import { Icona } from "../../icone";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -55,12 +56,17 @@ export default async function PaginaStato({
   return (
     <>
       <h1>Stato della segnalazione</h1>
-      <div className="scheda">
-        <strong>
-          {s.indirizzo}, {s.comune}
-        </strong>
-        <br />
-        Ricevuta il {data(s.creatoIl)}
+      <div className="scheda riepilogo">
+        <span className="bollino">
+          <Icona nome="mappa" />
+        </span>
+        <div>
+          <strong>
+            {s.indirizzo}, {s.comune}
+          </strong>
+          <br />
+          <span className="aiuto">Ricevuta il {data(s.creatoIl)}</span>
+        </div>
       </div>
 
       <ul className="cronologia">
@@ -72,14 +78,15 @@ export default async function PaginaStato({
       </ul>
 
       {s.importo && (
-        <p>
-          Compenso previsto:{" "}
-          <span className="compenso">
-            {Number(s.importo).toLocaleString("it-IT", { style: "currency", currency: "EUR" })}
-          </span>
-          <br />
-          <small>Il compenso è pagato solo ad atto concluso.</small>
-        </p>
+        <div className="scheda">
+          <div className="riquadro-compenso">
+            <strong>Compenso previsto</strong>
+            <span className="compenso">
+              {Number(s.importo).toLocaleString("it-IT", { style: "currency", currency: "EUR" })}
+            </span>
+          </div>
+          <p className="aiuto">Il compenso è pagato solo ad atto concluso.</p>
+        </div>
       )}
 
       {servonoDatiPagamento && (
@@ -112,7 +119,7 @@ export default async function PaginaStato({
               <label htmlFor="dato">IBAN (o mail PayPal)</label>
               <input id="dato" name="dato" type="text" required maxLength={60} autoComplete="off" />
             </div>
-            <button type="submit" className="pulsante">
+            <button type="submit" className="pulsante pieno">
               Invia i dati
             </button>
           </form>
@@ -124,10 +131,13 @@ export default async function PaginaStato({
       {storico.length > 0 && (
         <>
           <h2>Cronologia</h2>
-          <ul>
+          <ul className="lista-spunte">
             {storico.map((c) => (
               <li key={c.id}>
-                {data(c.data)}: {STATI.find(([k]) => k === c.a)?.[1] ?? c.a}
+                <Icona nome="spunta" />
+                <span>
+                  {data(c.data)}: {STATI.find(([k]) => k === c.a)?.[1] ?? c.a}
+                </span>
               </li>
             ))}
           </ul>

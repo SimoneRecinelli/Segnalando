@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Icona } from "../icone";
 
 const TIPI = [
   ["appartamento", "Appartamento"],
@@ -108,7 +109,7 @@ function Turnstile({ onToken }: { onToken: (token: string) => void }) {
   }, [sitekey, onToken]);
 
   if (!sitekey) return <p className="errore">Controllo anti-bot non configurato.</p>;
-  return <div ref={contenitore} />;
+  return <div ref={contenitore} style={{ marginTop: "1rem" }} />;
 }
 
 export default function FormSegnalazione() {
@@ -170,6 +171,9 @@ export default function FormSegnalazione() {
   if (esito) {
     return (
       <div className="scheda">
+        <span className="bollino">
+          <Icona nome="spunta" />
+        </span>
         <h2>Segnalazione ricevuta</h2>
         <p>Grazie! Abbiamo preso in carico la tua segnalazione.</p>
         {esito.mailInviata ? (
@@ -181,7 +185,9 @@ export default function FormSegnalazione() {
           </p>
         )}
         <p>
-          <a href={esito.linkStato}>Segui lo stato della segnalazione</a>
+          <a href={esito.linkStato} className="pulsante pieno">
+            Segui lo stato della segnalazione
+          </a>
         </p>
         <p className="aiuto">Il link è personale: non condividerlo.</p>
       </div>
@@ -191,9 +197,15 @@ export default function FormSegnalazione() {
   return (
     <>
       <ol className="passi" aria-label="Avanzamento">
-        <li className={passo === 1 ? "attivo" : ""}>1. Immobile</li>
-        <li className={passo === 2 ? "attivo" : ""}>2. Contatti</li>
-        <li className={passo === 3 ? "attivo" : ""}>3. Proprietario</li>
+        {(["Immobile", "Contatti", "Proprietario"] as const).map((etichetta, i) => (
+          <li
+            key={etichetta}
+            className={passo === i + 1 ? "attivo" : passo > i + 1 ? "fatto" : ""}
+            aria-current={passo === i + 1 ? "step" : undefined}
+          >
+            {i + 1}. {etichetta}
+          </li>
+        ))}
       </ol>
 
       {errore && (
@@ -231,6 +243,7 @@ export default function FormSegnalazione() {
           </div>
           <fieldset className="campo">
             <legend>Pertinenze</legend>
+            <div className="chips">
             {(
               [
                 ["haCantina", "Cantina"],
@@ -239,11 +252,13 @@ export default function FormSegnalazione() {
                 ["haGiardino", "Giardino"],
               ] as const
             ).map(([chiave, etichetta]) => (
-              <label key={chiave} className="casella">
+              <label key={chiave} className="chip">
                 <input type="checkbox" checked={d[chiave]} onChange={(e) => imposta(chiave, e.target.checked)} />
+                <Icona nome="spunta" />
                 {etichetta}
               </label>
             ))}
+            </div>
           </fieldset>
           <div className="campo">
             <label htmlFor="note">Altre informazioni utili (facoltativo)</label>
