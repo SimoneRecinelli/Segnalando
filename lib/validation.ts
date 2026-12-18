@@ -1,4 +1,9 @@
 import { z } from "zod";
+import { LINGUE, type CodiceErrore } from "@/lib/i18n";
+
+// Le regole restituiscono CODICI di errore (es. "cap"), non testi: il testo nella lingua giusta
+// lo prende il form o il server dal dizionario (lib/i18n). Cosi' le regole sono una sola per tutte le lingue.
+const e = (codice: CodiceErrore) => codice;
 
 export const TIPI = [
   "appartamento",
@@ -9,14 +14,40 @@ export const TIPI = [
   "altro",
 ] as const;
 
-const email = z.string().trim().toLowerCase().email("Inserisci una mail valida.").max(200);
+// Piani: valori salvati nel database (colonna segnalazioni.piano).
+export const PIANI = [
+  "seminterrato",
+  "terra",
+  "rialzato",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "10",
+  "oltre10",
+  "piu_piani",
+] as const;
+export type Piano = (typeof PIANI)[number];
+
+// Il piano ha senso solo per questi tipi; per gli altri viene ignorato.
+export const TIPI_CON_PIANO: readonly string[] = ["appartamento", "locale_commerciale"];
+
+// "Ultimo piano" ha senso solo per i piani numerati.
+export const pianoNumerato = (p: string) => /^\d+$/.test(p) || p === "oltre10";
+
+const email = z.string().trim().toLowerCase().email(e("email")).max(200, e("email"));
 
 // Cellulare italiano (con o senza prefisso +39 / 0039). I numeri esteri non sono ammessi per ora.
 const cellulare = z
   .string()
   .trim()
   .transform((s) => s.replace(/[\s.\-()]/g, ""))
-  .refine((s) => /^(\+39|0039)?3\d{8,9}$/.test(s), "Inserisci un cellulare italiano valido.")
+  .refine((s) => /^(\+39|0039)?3\d{8,9}$/.test(s), e("cellulare"))
   .transform((s) => "+39" + s.replace(/^(\+39|0039)/, ""));
 
 // Lettere di qualsiasi alfabeto (accentate comprese), spazi, apostrofi, punti e trattini.
@@ -28,39 +59,46 @@ const HA_LETTERA = /\p{L}/u;
 const indirizzo = z
   .string()
   .trim()
-  .min(5, "Inserisci l'indirizzo completo, con via e numero civico.")
-  .max(200, "L'indirizzo è troppo lungo.")
-  .refine((v) => INDIRIZZO.test(v), "L'indirizzo contiene caratteri non ammessi.")
-  .refine((v) => HA_LETTERA.test(v), "Inserisci il nome della via.");
+  .min(5, e("indirizzoCorto"))
+  .max(200, e("indirizzoLungo"))
+  .refine((v) => INDIRIZZO.test(v), e("indirizzoCaratteri"))
+  .refine((v) => HA_LETTERA.test(v), e("indirizzoVia"));
 
 const comune = z
   .string()
   .trim()
-  .min(2, "Inserisci il comune.")
-  .max(100, "Il nome del comune è troppo lungo.")
-  .refine((v) => SOLO_NOMI.test(v), "Il comune può contenere solo lettere, spazi, apostrofi e trattini.");
+  .min(2, e("comuneVuoto"))
+  .max(100, e("comuneLungo"))
+  .refine((v) => SOLO_NOMI.test(v), e("comuneCaratteri"));
 
 const cap = z
   .string()
   .trim()
   .optional()
   .transform((v) => (v ? v : undefined))
-  .refine((v) => v === undefined || /^\d{5}$/.test(v), "Il CAP deve avere esattamente 5 cifre, senza lettere.");
+  .refine((v) => v === undefined || /^\d{5}$/.test(v), e("cap"));
+
+const piano = z
+  .string()
+  .optional()
+  .transform((v) => (v ? v : undefined))
+  .refine((v) => v === undefined || (PIANI as readonly string[]).includes(v), e("piano"))
+  .transform((v) => v as Piano | undefined);
 
 const nomeProprietario = z
   .string()
   .trim()
-  .max(100, "Massimo 100 caratteri.")
+  .max(100, e("troppoLungo"))
   .optional()
   .transform((v) => (v ? v : undefined))
-  .refine((v) => v === undefined || SOLO_NOMI.test(v), "Il nome può contenere solo lettere, spazi e apostrofi.");
+  .refine((v) => v === undefined || SOLO_NOMI.test(v), e("nomeCaratteri"));
 
 // Testo facoltativo: stringa vuota o assente diventa undefined.
 const facoltativo = (max: number) =>
   z
     .string()
     .trim()
-    .max(max, `Massimo ${max} caratteri.`)
+    .max(max, e("troppoLungo"))
     .optional()
     .transform((v) => (v ? v : undefined));
 
@@ -69,7 +107,7 @@ const telefonoProprietario = z
   .trim()
   .optional()
   .transform((v) => (v ? v.replace(/[\s.\-()]/g, "") : undefined))
-  .refine((v) => v === undefined || /^\+?\d{6,15}$/.test(v), "Il telefono del proprietario non sembra valido.");
+  .refine((v) => v === undefined || /^\+?\d{6,15}$/.test(v), e("telefonoProprietario"));
 
 const emailProprietario = z
   .string()
@@ -77,11 +115,24 @@ const emailProprietario = z
   .toLowerCase()
   .optional()
   .transform((v) => (v ? v : undefined))
-  .refine((v) => v === undefined || z.string().email().safeParse(v).success, "La mail del proprietario non sembra valida.");
+  .refine((v) => v === undefined || z.string().email().safeParse(v).success, e("emailProprietario"));
+
+// Nome e cognome del segnalatore: serve per controllare che l'intestatario del pagamento sia lui.
+const nomeSegnalatore = z
+  .string()
+  .trim()
+  .min(3, e("nomeVuoto"))
+  .max(120, e("nomeLungo"))
+  .refine((v) => SOLO_NOMI.test(v), e("nomeCaratteri"))
+  .refine((v) => /\p{L}+\s+\p{L}+/u.test(v), e("nomeCognome"));
+
+// Lingua di chi segnala: decide la lingua delle mail. Se manca o non e' valida, italiano.
+const lingua = z.enum(LINGUE).catch("it");
 
 export const invioCodiceSchema = z.object({
   email,
-  turnstileToken: z.string().min(1, "Completa il controllo anti-bot."),
+  turnstileToken: z.string().min(1, e("antibot")),
+  lingua,
 });
 
 // Regole divise per passo del modulo: il form le usa per i messaggi immediati, il server le riusa tutte.
@@ -89,18 +140,10 @@ export const passo1Schema = z.object({
   indirizzo,
   comune,
   cap,
-  tipo: z.enum(TIPI, { message: "Scegli il tipo di immobile." }),
+  tipo: z.enum(TIPI, { message: e("tipo") }),
+  piano,
   note: facoltativo(1000),
 });
-
-// Nome e cognome del segnalatore: serve per controllare che l'intestatario del pagamento sia lui.
-const nomeSegnalatore = z
-  .string()
-  .trim()
-  .min(3, "Inserisci nome e cognome.")
-  .max(120, "Massimo 120 caratteri.")
-  .refine((v) => SOLO_NOMI.test(v), "Nome e cognome possono contenere solo lettere, spazi e apostrofi.")
-  .refine((v) => /\p{L}+\s+\p{L}+/u.test(v), "Inserisci sia il nome sia il cognome.");
 
 export const passo2Schema = z.object({
   nome: nomeSegnalatore,
@@ -118,16 +161,18 @@ export const segnalazioneSchema = passo1Schema
   .extend(passo2Schema.shape)
   .extend(passo3Schema.shape)
   .extend({
+    ultimoPiano: z.boolean().default(false),
     haCantina: z.boolean(),
     haBox: z.boolean(),
     haPostoAuto: z.boolean(),
     haGiardino: z.boolean(),
-    codice: z.string().regex(/^\d{6}$/, "Il codice ha 6 cifre."),
+    codice: z.string().regex(/^\d{6}$/, e("codice")),
     dichiaraTitolo: z.boolean(),
-    accettaInformativa: z.literal(true, { message: "Devi leggere e accettare l'informativa." }),
+    accettaInformativa: z.literal(true, { message: e("informativa") }),
+    lingua,
   });
 
-// Raccoglie il primo errore di ciascun campo, per mostrarlo sotto il campo giusto.
+// Raccoglie il primo errore (codice) di ciascun campo, per mostrarlo sotto il campo giusto.
 export function erroriPerCampo(schema: z.ZodType, dati: unknown): Record<string, string> {
   const esito = schema.safeParse(dati);
   if (esito.success) return {};
@@ -138,5 +183,3 @@ export function erroriPerCampo(schema: z.ZodType, dati: unknown): Record<string,
   }
   return errori;
 }
-
-export type DatiSegnalazione = z.infer<typeof segnalazioneSchema>;

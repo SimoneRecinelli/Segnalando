@@ -112,6 +112,84 @@ a {
   padding: 0.35rem 0.85rem;
 }
 
+/* Selettore della lingua nella testata */
+.selettore-lingua {
+  position: relative;
+}
+
+.selettore-lingua summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 2.2rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.selettore-lingua summary::-webkit-details-marker {
+  display: none;
+}
+
+.selettore-lingua summary::after {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  margin-left: 0.15rem;
+}
+
+.selettore-lingua summary:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 2px;
+}
+
+.selettore-lingua ul {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.4rem);
+  z-index: 20;
+  list-style: none;
+  margin: 0;
+  padding: 0.3rem;
+  min-width: 10rem;
+  background: #fff;
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  box-shadow: 0 8px 24px rgba(30, 53, 96, 0.16);
+}
+
+.selettore-lingua a {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  color: var(--testo);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.selettore-lingua a:hover {
+  background: var(--sfondo-2);
+}
+
+.selettore-lingua a.attiva {
+  background: var(--blu-tenue);
+  color: var(--blu-scuro);
+  font-weight: 600;
+}
+
+.selettore-lingua a.attiva::after {
+  content: "✓";
+}
+
 .contenuto {
   max-width: 40rem;
   margin: 0 auto;

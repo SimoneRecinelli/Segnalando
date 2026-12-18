@@ -9,6 +9,7 @@ import { richiediAdmin } from "@/lib/admin";
 import { STATI_CHIAVI, UUID } from "@/lib/stati";
 import { nuovoToken, sha256 } from "@/lib/crypto";
 import { inviaMail } from "@/lib/mail";
+import { dizionario, fmt, isLingua, percorso } from "@/lib/i18n";
 
 function torna(id: string, errore?: string): never {
   revalidatePath(`/backoffice/${id}`);
@@ -90,22 +91,22 @@ export async function richiediPagamento(id: string) {
   if (esistente?.pagatoIl) torna(id, "Pagamento gia' effettuato.");
 
   const [segnalatore] = await db
-    .select({ email: segnalatori.email })
+    .select({ email: segnalatori.email, lingua: segnalatori.lingua })
     .from(segnalatori)
     .where(eq(segnalatori.id, s.segnalatoreId))
     .limit(1);
   if (!segnalatore) torna(id, "Segnalatore non trovato.");
 
   const token = nuovoToken();
+  // Mail e link nella lingua scelta da chi ha segnalato.
+  const lingua = isLingua(segnalatore.lingua) ? segnalatore.lingua : "it";
+  const t = dizionario(lingua);
+  const link = `${base}${percorso(lingua, `/stato/${token}`)}`;
   try {
     await inviaMail({
       a: segnalatore.email,
-      oggetto: "Segnalando.it: dati per il pagamento",
-      testo:
-        `La vendita per ${s.indirizzo}, ${s.comune} si e' conclusa.\n\n` +
-        `Per ricevere il compenso inserisci i dati di pagamento da questo nuovo link personale ` +
-        `(il precedente non e' piu' valido, non condividerlo):\n${base}/stato/${token}\n\n` +
-        `L'intestatario deve essere la persona che ha fatto la segnalazione.`,
+      oggetto: t.mail.pagamentoOggetto,
+      testo: fmt(t.mail.pagamentoTesto, { indirizzo: `${s.indirizzo}, ${s.comune}`, link }),
     });
   } catch (e) {
     console.error("Invio richiesta pagamento fallito", e);

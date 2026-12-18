@@ -9,25 +9,28 @@ import { ipDa, risposta } from "@/lib/http";
 import { inviaMail } from "@/lib/mail";
 import { verificaTurnstile } from "@/lib/turnstile";
 import { invioCodiceSchema } from "@/lib/validation";
+import { dizionario, fmt } from "@/lib/i18n";
 
 // Invia un codice a 6 cifre alla mail indicata, dopo il controllo anti-bot.
+// Gli errori sono codici (vedi lib/i18n): il form li mostra nella lingua della pagina.
 export async function POST(req: Request) {
   let corpo: unknown;
   try {
     corpo = await req.json();
   } catch {
-    return risposta(400, "Richiesta non valida.");
+    return risposta(400, "richiesta");
   }
 
   const dati = invioCodiceSchema.safeParse(corpo);
-  if (!dati.success) return risposta(400, dati.error.issues[0]?.message ?? "Dati non validi.");
-  const { email, turnstileToken } = dati.data;
+  if (!dati.success) return risposta(400, dati.error.issues[0]?.message ?? "dati");
+  const { email, turnstileToken, lingua } = dati.data;
+  const t = dizionario(lingua);
 
   if (emailTemporanea(email)) {
-    return risposta(400, "Questo indirizzo mail non e' accettato. Usa una mail personale.");
+    return risposta(400, "emailTemporanea");
   }
   if (!(await verificaTurnstile(turnstileToken, ipDa(req)))) {
-    return risposta(400, "Controllo anti-bot non superato. Riprova.");
+    return risposta(400, "antibot");
   }
 
   const db = getDb();
@@ -39,7 +42,7 @@ export async function POST(req: Request) {
     .from(verificheEmail)
     .where(and(eq(verificheEmail.email, email), gt(verificheEmail.creatoIl, unOraFa)));
   if ((conteggio?.n ?? 0) >= LIMITE_CODICI_ORA) {
-    return risposta(429, "Hai richiesto troppi codici. Riprova tra un po'.");
+    return risposta(429, "troppiCodici");
   }
 
   // Limite per IP (salvato solo come hash, non leggibile): ferma chi prova tante mail diverse.
@@ -51,7 +54,7 @@ export async function POST(req: Request) {
       .from(verificheEmail)
       .where(and(eq(verificheEmail.ipHash, ipHash), gt(verificheEmail.creatoIl, unOraFa)));
     if ((perIp?.n ?? 0) >= LIMITE_CODICI_ORA_IP) {
-      return risposta(429, "Troppe richieste dalla tua connessione. Riprova tra un'ora.");
+      return risposta(429, "troppiIp");
     }
   }
 
@@ -66,14 +69,12 @@ export async function POST(req: Request) {
   try {
     await inviaMail({
       a: email,
-      oggetto: "Il tuo codice di verifica Segnalando.it",
-      testo:
-        `Il tuo codice di verifica e': ${codice}\n\n` +
-        `Vale ${CODICE_VALIDO_MINUTI} minuti. Se non hai chiesto tu questo codice, ignora questa mail.`,
+      oggetto: t.mail.codiceOggetto,
+      testo: fmt(t.mail.codiceTesto, { codice, minuti: CODICE_VALIDO_MINUTI }),
     });
   } catch (e) {
     console.error("Invio codice fallito", e);
-    return risposta(502, "Non siamo riusciti a inviare la mail. Riprova tra poco.");
+    return risposta(502, "invioMail");
   }
 
   return NextResponse.json({ ok: true });

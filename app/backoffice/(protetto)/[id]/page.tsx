@@ -3,7 +3,8 @@ import { asc, eq } from "drizzle-orm";
 import { getDb } from "@/lib/db";
 import { agenzie, cambiStato, pagamenti, segnalatori, segnalazioni } from "@/lib/schema";
 import { decifra } from "@/lib/cifratura";
-import { ETICHETTE_TIPO, STATI, UUID, etichettaStato } from "@/lib/stati";
+import { ETICHETTE_TIPO, STATI, UUID, etichettaPiano, etichettaStato } from "@/lib/stati";
+import { NOMI_LINGUE, type Lingua } from "@/lib/i18n";
 import {
   assegnaAgenzia,
   cambiaStato,
@@ -76,6 +77,7 @@ export default async function Dettaglio({
         <p>
           <strong>Stato:</strong> {etichettaStato(s.stato)} · <strong>Tipo:</strong>{" "}
           {ETICHETTE_TIPO[s.tipo] ?? s.tipo}
+          {etichettaPiano(s.piano, s.ultimoPiano) ? ` · ${etichettaPiano(s.piano, s.ultimoPiano)}` : ""}
           {s.cap ? ` · CAP ${s.cap}` : ""}
         </p>
         <p>
@@ -95,6 +97,9 @@ export default async function Dettaglio({
       <div className="scheda">
         <p>
           <strong>{segnalatore.nome ?? "Nome non indicato"}</strong>
+          {segnalatore.lingua && segnalatore.lingua !== "it" && (
+            <span className="aiuto"> · lingua: {NOMI_LINGUE[segnalatore.lingua as Lingua] ?? segnalatore.lingua}</span>
+          )}
           <br />
           <a href={`mailto:${segnalatore.email}`}>{segnalatore.email}</a> ·{" "}
           <a href={`tel:${segnalatore.cellulare}`}>{segnalatore.cellulare}</a>

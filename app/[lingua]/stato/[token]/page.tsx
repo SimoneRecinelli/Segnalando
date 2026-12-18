@@ -4,32 +4,31 @@ import { asc, eq } from "drizzle-orm";
 import { getDb } from "@/lib/db";
 import { cambiStato, pagamenti, segnalazioni } from "@/lib/schema";
 import { sha256 } from "@/lib/crypto";
+import { LOCALE, dizionario, isLingua, testoErrore, type Lingua } from "@/lib/i18n";
 import { salvaDatiPagamento } from "./azioni";
-import { Icona } from "../../icone";
+import { Icona } from "../../../icone";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = {
-  title: "Stato della segnalazione",
-  robots: { index: false, follow: false },
-};
 
-const STATI = [
-  ["ricevuta", "Ricevuta"],
-  ["contattato", "Contattato"],
-  ["incarico", "Incarico"],
-  ["atto_firmato", "Atto firmato"],
-  ["pagato", "Pagato"],
-] as const;
+const ORDINE_STATI = ["ricevuta", "contattato", "incarico", "atto_firmato", "pagato"] as const;
+
+export async function generateMetadata({ params }: { params: Promise<{ lingua: string }> }): Promise<Metadata> {
+  const { lingua } = await params;
+  return { title: dizionario(lingua).stato.titolo, robots: { index: false, follow: false } };
+}
 
 export default async function PaginaStato({
   params,
   searchParams,
 }: {
-  params: Promise<{ token: string }>;
+  params: Promise<{ lingua: string; token: string }>;
   searchParams: Promise<{ errore?: string }>;
 }) {
-  const { token } = await params;
+  const { lingua: l, token } = await params;
   const { errore } = await searchParams;
+  const lingua = (isLingua(l) ? l : "it") as Lingua;
+  const tutto = dizionario(lingua);
+  const t = tutto.stato;
   // Il token e' di 32 byte in base64url: 43 caratteri.
   if (!/^[A-Za-z0-9_-]{43}$/.test(token)) notFound();
 
@@ -47,15 +46,17 @@ export default async function PaginaStato({
   ]);
   const pag = righePagamento[0];
 
-  const indiceCorrente = STATI.findIndex(([chiave]) => chiave === s.stato);
-  const data = (d: Date) => d.toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" });
+  const locale = LOCALE[lingua];
+  const indiceCorrente = ORDINE_STATI.findIndex((chiave) => chiave === s.stato);
+  const data = (d: Date) => d.toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" });
+  const etichetta = (stato: string) => t.stati[stato as keyof typeof t.stati] ?? stato;
 
   const servonoDatiPagamento = s.stato === "atto_firmato" && Boolean(pag?.richiestoIl) && !pag?.ibanCifrato;
   const datiPagamentoRicevuti = s.stato === "atto_firmato" && Boolean(pag?.ibanCifrato);
 
   return (
     <>
-      <h1>Stato della segnalazione</h1>
+      <h1>{t.titolo}</h1>
       <div className="scheda riepilogo">
         <span className="bollino">
           <Icona nome="mappa" />
@@ -65,14 +66,14 @@ export default async function PaginaStato({
             {s.indirizzo}, {s.comune}
           </strong>
           <br />
-          <span className="aiuto">Ricevuta il {data(s.creatoIl)}</span>
+          <span className="aiuto">{t.ricevutaIl.replace("{data}", data(s.creatoIl))}</span>
         </div>
       </div>
 
       <ul className="cronologia">
-        {STATI.map(([chiave, etichetta], i) => (
+        {ORDINE_STATI.map((chiave, i) => (
           <li key={chiave} className={i < indiceCorrente ? "fatto" : i === indiceCorrente ? "corrente" : ""}>
-            {etichetta}
+            {t.stati[chiave]}
           </li>
         ))}
       </ul>
@@ -80,63 +81,60 @@ export default async function PaginaStato({
       {s.importo && (
         <div className="scheda">
           <div className="riquadro-compenso">
-            <strong>Compenso previsto</strong>
+            <strong>{t.compensoPrevisto}</strong>
             <span className="compenso">
-              {Number(s.importo).toLocaleString("it-IT", { style: "currency", currency: "EUR" })}
+              {Number(s.importo).toLocaleString(locale, { style: "currency", currency: "EUR" })}
             </span>
           </div>
-          <p className="aiuto">Il compenso è pagato solo ad atto concluso.</p>
+          <p className="aiuto">{t.soloAdAtto}</p>
         </div>
       )}
 
       {servonoDatiPagamento && (
         <>
-          <h2>Dati per il pagamento</h2>
+          <h2>{t.datiPagamento}</h2>
           {errore && (
             <p className="errore" role="alert">
-              {errore}
+              {testoErrore(tutto, errore)}
             </p>
           )}
-          <form action={salvaDatiPagamento.bind(null, token)} className="scheda">
-            <p className="avviso">
-              L&apos;intestatario deve essere la persona che ha fatto la segnalazione. Il dato viene conservato
-              cifrato.
-            </p>
+          <form action={salvaDatiPagamento.bind(null, lingua, token)} className="scheda">
+            <p className="avviso">{t.intestatarioAvviso}</p>
             <fieldset className="campo">
-              <legend>Come vuoi essere pagato</legend>
+              <legend>{t.comePagato}</legend>
               <label className="casella">
-                <input type="radio" name="metodo" value="bonifico" defaultChecked /> Bonifico
+                <input type="radio" name="metodo" value="bonifico" defaultChecked /> {t.bonifico}
               </label>
               <label className="casella">
-                <input type="radio" name="metodo" value="paypal" /> PayPal
+                <input type="radio" name="metodo" value="paypal" /> {t.paypal}
               </label>
             </fieldset>
             <div className="campo">
-              <label htmlFor="intestatario">Nome e cognome dell&apos;intestatario</label>
-              <input id="intestatario" name="intestatario" type="text" required maxLength={120} />
+              <label htmlFor="intestatario">{t.intestatario}</label>
+              <input id="intestatario" name="intestatario" type="text" required maxLength={120} autoComplete="name" />
             </div>
             <div className="campo">
-              <label htmlFor="dato">IBAN (o mail PayPal)</label>
+              <label htmlFor="dato">{t.iban}</label>
               <input id="dato" name="dato" type="text" required maxLength={60} autoComplete="off" />
             </div>
             <button type="submit" className="pulsante pieno">
-              Invia i dati
+              {t.inviaDati}
             </button>
           </form>
         </>
       )}
 
-      {datiPagamentoRicevuti && <p className="avviso">Abbiamo ricevuto i tuoi dati di pagamento. Ti paghiamo a breve.</p>}
+      {datiPagamentoRicevuti && <p className="avviso">{t.datiRicevuti}</p>}
 
       {storico.length > 0 && (
         <>
-          <h2>Cronologia</h2>
+          <h2>{t.cronologia}</h2>
           <ul className="lista-spunte">
             {storico.map((c) => (
               <li key={c.id}>
                 <Icona nome="spunta" />
                 <span>
-                  {data(c.data)}: {STATI.find(([k]) => k === c.a)?.[1] ?? c.a}
+                  {data(c.data)}: {etichetta(c.a)}
                 </span>
               </li>
             ))}
@@ -144,7 +142,7 @@ export default async function PaginaStato({
         </>
       )}
 
-      <p className="aiuto">Questo link è personale: non condividerlo.</p>
+      <p className="aiuto">{t.linkPersonale}</p>
     </>
   );
 }

@@ -38,6 +38,7 @@ export const segnalatori = pgTable("segnalatori", {
   email: text("email").notNull().unique(),
   nome: text("nome"),
   cellulare: text("cellulare").notNull(),
+  lingua: text("lingua").notNull().default("it"),
   emailVerificataIl: timestamp("email_verificata_il", { withTimezone: true }),
   creatoIl: timestamp("creato_il", { withTimezone: true }).notNull().defaultNow(),
 });
@@ -70,6 +71,8 @@ export const segnalazioni = pgTable(
     comune: text("comune").notNull(),
     cap: text("cap"),
     tipo: tipoImmobile("tipo").notNull(),
+    piano: text("piano"),
+    ultimoPiano: boolean("ultimo_piano").notNull().default(false),
     haCantina: boolean("ha_cantina").notNull().default(false),
     haBox: boolean("ha_box").notNull().default(false),
     haPostoAuto: boolean("ha_posto_auto").notNull().default(false),

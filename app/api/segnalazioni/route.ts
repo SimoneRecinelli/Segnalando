@@ -12,7 +12,8 @@ import {
 } from "@/lib/config";
 import { ipDa, risposta } from "@/lib/http";
 import { inviaMail } from "@/lib/mail";
-import { segnalazioneSchema } from "@/lib/validation";
+import { TIPI_CON_PIANO, pianoNumerato, segnalazioneSchema } from "@/lib/validation";
+import { dizionario, fmt, percorso } from "@/lib/i18n";
 
 // Riceve la segnalazione completa. Il codice mail deve essere valido: e' la verifica del segnalatore.
 export async function POST(req: Request) {
@@ -20,16 +21,21 @@ export async function POST(req: Request) {
   try {
     corpo = await req.json();
   } catch {
-    return risposta(400, "Richiesta non valida.");
+    return risposta(400, "richiesta");
   }
 
   const dati = segnalazioneSchema.safeParse(corpo);
-  if (!dati.success) return risposta(400, dati.error.issues[0]?.message ?? "Dati non validi.");
+  // Gli errori sono codici (vedi lib/i18n): il form li mostra nella lingua della pagina.
+  if (!dati.success) return risposta(400, dati.error.issues[0]?.message ?? "dati");
   const d = dati.data;
+  const t = dizionario(d.lingua);
+  // Il piano si salva solo per i tipi in cui ha senso.
+  const piano = TIPI_CON_PIANO.includes(d.tipo) ? (d.piano ?? null) : null;
+  const ultimoPiano = Boolean(piano && pianoNumerato(piano) && d.ultimoPiano);
 
   const haProprietario = Boolean(d.proprietarioNome || d.proprietarioTelefono || d.proprietarioEmail);
   if (haProprietario && !d.dichiaraTitolo) {
-    return risposta(400, "Per indicare i dati del proprietario devi dichiarare di poterli fornire.");
+    return risposta(400, "dichiaraTitolo");
   }
 
   const db = getDb();
@@ -48,7 +54,7 @@ export async function POST(req: Request) {
     )
     .orderBy(desc(verificheEmail.creatoIl))
     .limit(1);
-  if (!verifica) return risposta(400, "Codice scaduto o troppi tentativi. Richiedine uno nuovo.");
+  if (!verifica) return risposta(400, "codiceScaduto");
 
   // Il tentativo si conta prima del confronto, cosi' non si puo' indovinare a raffica.
   await db
@@ -57,7 +63,7 @@ export async function POST(req: Request) {
     .where(eq(verificheEmail.id, verifica.id));
 
   if (!uguali(hashCodice(d.email, d.codice), verifica.codiceHash)) {
-    return risposta(400, "Codice non corretto.");
+    return risposta(400, "codiceErrato");
   }
 
   let scadenzaProprietario: Date | null = null;
@@ -66,19 +72,19 @@ export async function POST(req: Request) {
       scadenzaProprietario = aggiungiMesi(ora, mesiConservazioneProprietario());
     } catch (e) {
       console.error(e);
-      return risposta(500, "Configurazione incompleta. Riprova piu' tardi.");
+      return risposta(500, "configurazione");
     }
   }
 
   const [segnalatore] = await db
     .insert(segnalatori)
-    .values({ email: d.email, nome: d.nome, cellulare: d.cellulare, emailVerificataIl: ora })
+    .values({ email: d.email, nome: d.nome, cellulare: d.cellulare, lingua: d.lingua, emailVerificataIl: ora })
     .onConflictDoUpdate({
       target: segnalatori.email,
-      set: { nome: d.nome, cellulare: d.cellulare, emailVerificataIl: ora },
+      set: { nome: d.nome, cellulare: d.cellulare, lingua: d.lingua, emailVerificataIl: ora },
     })
     .returning({ id: segnalatori.id });
-  if (!segnalatore) return risposta(500, "Salvataggio non riuscito. Riprova.");
+  if (!segnalatore) return risposta(500, "salvataggio");
 
   const token = nuovoToken();
   const idSegnalazione = randomUUID();
@@ -92,6 +98,8 @@ export async function POST(req: Request) {
       comune: d.comune,
       cap: d.cap ?? null,
       tipo: d.tipo,
+      piano,
+      ultimoPiano,
       haCantina: d.haCantina,
       haBox: d.haBox,
       haPostoAuto: d.haPostoAuto,
@@ -114,17 +122,14 @@ export async function POST(req: Request) {
   ]);
 
   const base = process.env.SITE_URL || new URL(req.url).origin;
-  const linkStato = `${base}/stato/${token}`;
+  const linkStato = `${base}${percorso(d.lingua, `/stato/${token}`)}`;
 
   let mailInviata = true;
   try {
     await inviaMail({
       a: d.email,
-      oggetto: "Segnalazione ricevuta - Segnalando.it",
-      testo:
-        `Abbiamo ricevuto la tua segnalazione per ${d.indirizzo}, ${d.comune}.\n\n` +
-        `Puoi seguirne lo stato da questo link personale (non condividerlo):\n${linkStato}\n\n` +
-        `Non devi contattare il proprietario ne' trattare per nostro conto: ci pensiamo noi.`,
+      oggetto: t.mail.confermaOggetto,
+      testo: fmt(t.mail.confermaTesto, { indirizzo: `${d.indirizzo}, ${d.comune}`, link: linkStato }),
     });
   } catch (e) {
     console.error("Invio mail di conferma fallito", e);

@@ -1,3 +1,6 @@
+import { fmt } from "@/lib/i18n/lingue";
+import { it } from "@/lib/i18n/it";
+
 export const STATI = [
   ["ricevuta", "Ricevuta"],
   ["contattato", "Contattato"],
@@ -22,3 +25,12 @@ export const ETICHETTE_TIPO: Record<string, string> = {
 };
 
 export const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// Piano in italiano per il backoffice (es. "3° piano", "Piano terra").
+export function etichettaPiano(piano: string | null, ultimo: boolean): string | null {
+  if (!piano) return null;
+  const testo = /^\d+$/.test(piano)
+    ? fmt(it.form.piani.numero, { n: piano })
+    : (it.form.piani[piano as Exclude<keyof typeof it.form.piani, "numero">] ?? piano);
+  return ultimo ? `${testo} (ultimo)` : testo;
+}
