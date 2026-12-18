@@ -1,3 +1,11 @@
 {
-  "crons": [{ "path": "/api/cron/pulizia-proprietari", "schedule": "0 3 * * *" }]
+  "regions": [
+    "fra1"
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/pulizia-proprietari",
+      "schedule": "0 3 * * *"
+    }
+  ]
 }
