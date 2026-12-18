@@ -1254,3 +1254,28 @@ body:has(.backoffice) .piede {
   min-width: 12rem;
   margin: 0;
 }
+
+/* Link "Torna alla home" sopra il titolo */
+.torna-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.25rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--bordo);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--blu-scuro);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.torna-home:hover {
+  background: var(--blu-tenue);
+  border-color: var(--blu-tenue-2);
+}
+
+.torna-home + h1 {
+  margin-top: 0.9rem;
+}

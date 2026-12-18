@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { TornaHome } from "@/app/torna-home";
 import Link from "next/link";
 import { dizionario, isLingua, percorso, type Lingua } from "@/lib/i18n";
 import { leggiLinkPassword } from "@/lib/portale";
@@ -21,6 +22,7 @@ export default async function SceltaPassword({ params }: { params: Promise<{ lin
 
   return (
     <>
+      <TornaHome lingua={lingua} />
       <h1>{t.titoloPassword}</h1>
       {link ? (
         <FormPassword lingua={lingua} testi={testiAccount(lingua)} token={token} />

@@ -8,6 +8,7 @@ export const es: Dizionario = {
   },
   testata: {
     lingua: "Idioma",
+    tornaHome: "Volver al inicio",
   },
   piede: {
     privacy: "Política de privacidad",

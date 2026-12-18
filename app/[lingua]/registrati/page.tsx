@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { TornaHome } from "@/app/torna-home";
 import { dizionario, isLingua, type Lingua } from "@/lib/i18n";
 import { FormLink } from "../moduli-account";
 import { testiAccount } from "../testi-account";
@@ -14,6 +15,7 @@ export default async function Registrati({ params }: { params: Promise<{ lingua:
   const t = dizionario(lingua).account;
   return (
     <>
+      <TornaHome lingua={lingua} />
       <h1>{t.titoloRegistrati}</h1>
       <p>{t.testoRegistrati}</p>
       <FormLink lingua={lingua} testi={testiAccount(lingua)} scopo="registrazione" />

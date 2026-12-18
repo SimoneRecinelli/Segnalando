@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { TornaHome } from "@/app/torna-home";
 import { redirect } from "next/navigation";
 import { dizionario, isLingua, percorso, type Lingua } from "@/lib/i18n";
 import { utenteCorrente } from "@/lib/portale";
@@ -21,6 +22,7 @@ export default async function Accedi({ params }: { params: Promise<{ lingua: str
 
   return (
     <>
+      <TornaHome lingua={lingua} />
       <h1>{dizionario(lingua).account.accedi}</h1>
       <FormAccesso lingua={lingua} testi={testiAccount(lingua)} />
     </>

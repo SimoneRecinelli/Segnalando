@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { TornaHome } from "@/app/torna-home";
 import { alternati, dizionario, isLingua, percorso, type Lingua } from "@/lib/i18n";
 import Link from "next/link";
 
@@ -17,6 +18,7 @@ export default async function Privacy({ params }: { params: Promise<{ lingua: st
 
   return (
     <>
+      <TornaHome lingua={lingua} />
       <h1>{t.titolo}</h1>
       {t.avvisoTraduzione && (
         <p className="avviso">

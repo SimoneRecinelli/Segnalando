@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { TornaHome } from "@/app/torna-home";
 import FormSegnalazione from "./form";
 import { alternati, dizionario, isLingua, type Lingua } from "@/lib/i18n";
 
@@ -14,6 +15,7 @@ export default async function Pagina({ params }: { params: Promise<{ lingua: str
   const t = dizionario(lingua);
   return (
     <>
+      <TornaHome lingua={lingua} />
       <h1>{t.form.titolo}</h1>
       <FormSegnalazione lingua={lingua} t={t.form} errori={t.errori} />
     </>

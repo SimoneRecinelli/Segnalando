@@ -7,6 +7,7 @@ export const it = {
   },
   testata: {
     lingua: "Lingua",
+    tornaHome: "Torna alla home",
   },
   piede: {
     privacy: "Informativa privacy",
