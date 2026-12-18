@@ -1,0 +1,22 @@
+import type { Metadata } from "next";
+import { dizionario, isLingua, type Lingua } from "@/lib/i18n";
+import { FormLink } from "../moduli-account";
+import { testiAccount } from "../testi-account";
+
+export async function generateMetadata({ params }: { params: Promise<{ lingua: string }> }): Promise<Metadata> {
+  const { lingua } = await params;
+  return { title: dizionario(lingua).account.titoloRegistrati, robots: { index: false, follow: true } };
+}
+
+export default async function Registrati({ params }: { params: Promise<{ lingua: string }> }) {
+  const { lingua: l } = await params;
+  const lingua = (isLingua(l) ? l : "it") as Lingua;
+  const t = dizionario(lingua).account;
+  return (
+    <>
+      <h1>{t.titoloRegistrati}</h1>
+      <p>{t.testoRegistrati}</p>
+      <FormLink lingua={lingua} testi={testiAccount(lingua)} scopo="registrazione" />
+    </>
+  );
+}

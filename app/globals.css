@@ -419,6 +419,7 @@ a {
 .campo input[type="tel"],
 .campo input[type="search"],
 .campo input[type="number"],
+.campo input[type="password"],
 .campo select,
 .campo textarea {
   font: inherit;
@@ -1089,4 +1090,167 @@ body:has(.backoffice) .piede {
 .campo textarea[aria-invalid="true"]:focus {
   border-color: var(--errore);
   box-shadow: 0 0 0 4px rgba(180, 35, 24, 0.12);
+}
+
+/* Testata: pulsante Accedi accanto al selettore della lingua */
+.testata-azioni {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.testata-accedi {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 2.2rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.testata-accedi:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Moduli di accesso e registrazione */
+.modulo-account {
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
+.schede-ruolo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  margin-bottom: 1rem;
+  background: var(--sfondo-2);
+  border: 1px solid var(--bordo);
+  border-radius: 999px;
+}
+
+.schede-ruolo button {
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.55rem;
+  background: transparent;
+  color: var(--testo-tenue);
+  cursor: pointer;
+}
+
+.schede-ruolo button.attiva {
+  background: #fff;
+  color: var(--blu-scuro);
+  box-shadow: var(--ombra);
+}
+
+.campo-password {
+  position: relative;
+  display: flex;
+}
+
+.campo-password input {
+  flex: 1;
+  padding-right: 3rem !important;
+}
+
+.mostra-password {
+  position: absolute;
+  right: 0.35rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.5rem;
+  height: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--testo-tenue);
+  cursor: pointer;
+}
+
+.mostra-password:hover {
+  background: var(--blu-tenue);
+}
+
+.destra {
+  text-align: right;
+  font-size: 0.9rem;
+  margin: 0.2rem 0 1rem;
+}
+
+.centro {
+  text-align: center;
+  margin: 1rem 0 0;
+}
+
+.link-pulsante {
+  background: none;
+  border: 0;
+  padding: 0.3rem 0;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--blu);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.griglia-kpi.due {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.invito-account {
+  margin-top: 2rem;
+  background: var(--blu-tenue);
+  border-color: var(--blu-tenue-2);
+  box-shadow: none;
+}
+
+.titolo-scheda {
+  color: var(--blu-scuro);
+}
+
+.riga-segnalazione.senza-spazio {
+  padding: 0;
+}
+
+.riga-segnalazione.senza-spazio:hover {
+  background: none;
+}
+
+.sottotitolo {
+  font-size: 0.95rem;
+  margin: 1rem 0 0.2rem;
+}
+
+.azioni-riga {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.invito-referente {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  margin: 0.6rem 0;
+}
+
+.invito-referente .campo {
+  flex: 1;
+  min-width: 12rem;
+  margin: 0;
 }

@@ -54,7 +54,16 @@ export default async function LayoutPubblico({
             <Link href={percorso(lingua, "/")} className="logo">
               Segnalando<span>.it</span>
             </Link>
-            <SelettoreLingua lingua={lingua} etichetta={t.testata.lingua} />
+            <div className="testata-azioni">
+              <Link href={percorso(lingua, "/accedi")} className="testata-accedi">
+                <svg viewBox="0 0 24 24" className="icona" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6" />
+                </svg>
+                {t.account.accedi}
+              </Link>
+              <SelettoreLingua lingua={lingua} etichetta={t.testata.lingua} />
+            </div>
           </div>
         </header>
         <main className="contenuto">{children}</main>

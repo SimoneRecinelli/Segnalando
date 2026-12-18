@@ -14,7 +14,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lingua: s
 export default async function Home({ params }: { params: Promise<{ lingua: string }> }) {
   const { lingua: l } = await params;
   const lingua = (isLingua(l) ? l : "it") as Lingua;
-  const t = dizionario(lingua).home;
+  const tutto = dizionario(lingua);
+  const t = tutto.home;
 
   return (
     <>
@@ -58,6 +59,14 @@ export default async function Home({ params }: { params: Promise<{ lingua: strin
           ))}
         </ul>
       </div>
+
+      <section className="scheda invito-account">
+        <h2>{tutto.account.invitoTitolo}</h2>
+        <p>{tutto.account.invitoTesto}</p>
+        <Link href={percorso(lingua, "/accedi")} className="pulsante secondario">
+          {tutto.account.invitoCta}
+        </Link>
+      </section>
     </>
   );
 }

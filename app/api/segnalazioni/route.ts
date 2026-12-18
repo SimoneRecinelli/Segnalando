@@ -129,7 +129,9 @@ export async function POST(req: Request) {
     await inviaMail({
       a: d.email,
       oggetto: t.mail.confermaOggetto,
-      testo: fmt(t.mail.confermaTesto, { indirizzo: `${d.indirizzo}, ${d.comune}`, link: linkStato }),
+      testo:
+        fmt(t.mail.confermaTesto, { indirizzo: `${d.indirizzo}, ${d.comune}`, link: linkStato }) +
+        fmt(t.mail.confermaAccount, { account: `${base}${percorso(d.lingua, "/registrati")}` }),
     });
   } catch (e) {
     console.error("Invio mail di conferma fallito", e);

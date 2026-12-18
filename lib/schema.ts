@@ -88,6 +88,7 @@ export const segnalazioni = pgTable(
     importo: numeric("importo", { precision: 8, scale: 2 }),
     importoMotivazione: text("importo_motivazione"),
     agenziaId: uuid("agenzia_id").references(() => agenzie.id),
+    assegnataIl: timestamp("assegnata_il", { withTimezone: true }),
     creatoIl: timestamp("creato_il", { withTimezone: true }).notNull().defaultNow(),
     aggiornatoIl: timestamp("aggiornato_il", { withTimezone: true }).notNull().defaultNow(),
   },
@@ -134,6 +135,51 @@ export const utentiBackoffice = pgTable("utenti_backoffice", {
   id: uuid("id").primaryKey().defaultRandom(),
   email: text("email").notNull().unique(),
   ruolo: text("ruolo").notNull().default("admin"),
+});
+
+// Account di segnalatori e agenzie (area riservata del sito pubblico, separata dal backoffice).
+export const utentiPortale = pgTable("utenti_portale", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  email: text("email").notNull().unique(),
+  passwordHash: text("password_hash"),
+  ruolo: text("ruolo").notNull().$type<"segnalatore" | "agenzia">(),
+  segnalatoreId: uuid("segnalatore_id").references(() => segnalatori.id, { onDelete: "set null" }),
+  agenziaId: uuid("agenzia_id").references(() => agenzie.id, { onDelete: "cascade" }),
+  lingua: text("lingua").notNull().default("it"),
+  attivo: boolean("attivo").notNull().default(true),
+  tentativiFalliti: integer("tentativi_falliti").notNull().default(0),
+  bloccatoFino: timestamp("bloccato_fino", { withTimezone: true }),
+  ultimoAccessoIl: timestamp("ultimo_accesso_il", { withTimezone: true }),
+  creatoIl: timestamp("creato_il", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const sessioniPortale = pgTable("sessioni_portale", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  utenteId: uuid("utente_id")
+    .notNull()
+    .references(() => utentiPortale.id, { onDelete: "cascade" }),
+  tokenHash: text("token_hash").notNull().unique(),
+  scadenza: timestamp("scadenza", { withTimezone: true }).notNull(),
+  creatoIl: timestamp("creato_il", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const tokenPortale = pgTable("token_portale", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  utenteId: uuid("utente_id")
+    .notNull()
+    .references(() => utentiPortale.id, { onDelete: "cascade" }),
+  tokenHash: text("token_hash").notNull().unique(),
+  scopo: text("scopo").notNull().$type<"attivazione" | "reset">(),
+  scadenza: timestamp("scadenza", { withTimezone: true }).notNull(),
+  usatoIl: timestamp("usato_il", { withTimezone: true }),
+  creatoIl: timestamp("creato_il", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const tentativiAccesso = pgTable("tentativi_accesso", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  ipHash: text("ip_hash"),
+  riuscito: boolean("riuscito").notNull(),
+  creatoIl: timestamp("creato_il", { withTimezone: true }).notNull().defaultNow(),
 });
 
 // Tabelle richieste dall'adapter di Auth.js (login backoffice). Nomi e colonne seguono la

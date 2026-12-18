@@ -42,7 +42,7 @@ export async function cambiaStato(id: string, formData: FormData) {
 }
 
 export async function assegnaAgenzia(id: string, formData: FormData) {
-  const { db } = await carica(id);
+  const { db, s } = await carica(id);
   const scelta = String(formData.get("agenzia") ?? "");
 
   let agenziaId: string | null = null;
@@ -57,7 +57,10 @@ export async function assegnaAgenzia(id: string, formData: FormData) {
     agenziaId = a.id;
   }
 
-  await db.update(segnalazioni).set({ agenziaId, aggiornatoIl: new Date() }).where(eq(segnalazioni.id, id));
+  // La data di assegnazione si aggiorna solo se cambia l'agenzia (e si azzera se la si toglie).
+  const ora = new Date();
+  const assegnataIl = agenziaId === null ? null : agenziaId === s.agenziaId ? s.assegnataIl : ora;
+  await db.update(segnalazioni).set({ agenziaId, assegnataIl, aggiornatoIl: ora }).where(eq(segnalazioni.id, id));
   torna(id);
 }
 
