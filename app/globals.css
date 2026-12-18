@@ -648,3 +648,23 @@ a {
 .scheda .bollino + h2 {
   margin-top: 0.8rem;
 }
+
+.errore-campo {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--errore);
+}
+
+.campo input[aria-invalid="true"],
+.campo select[aria-invalid="true"],
+.campo textarea[aria-invalid="true"] {
+  border-color: var(--errore);
+  background: #fffafa;
+}
+
+.campo input[aria-invalid="true"]:focus,
+.campo select[aria-invalid="true"]:focus,
+.campo textarea[aria-invalid="true"]:focus {
+  border-color: var(--errore);
+  box-shadow: 0 0 0 4px rgba(180, 35, 24, 0.12);
+}

@@ -72,10 +72,10 @@ export async function POST(req: Request) {
 
   const [segnalatore] = await db
     .insert(segnalatori)
-    .values({ email: d.email, cellulare: d.cellulare, emailVerificataIl: ora })
+    .values({ email: d.email, nome: d.nome, cellulare: d.cellulare, emailVerificataIl: ora })
     .onConflictDoUpdate({
       target: segnalatori.email,
-      set: { cellulare: d.cellulare, emailVerificataIl: ora },
+      set: { nome: d.nome, cellulare: d.cellulare, emailVerificataIl: ora },
     })
     .returning({ id: segnalatori.id });
   if (!segnalatore) return risposta(500, "Salvataggio non riuscito. Riprova.");

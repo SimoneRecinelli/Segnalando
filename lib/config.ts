@@ -3,6 +3,8 @@ export const VERSIONE_INFORMATIVA = "bozza-0.1";
 export const CODICE_VALIDO_MINUTI = 15;
 export const TENTATIVI_MASSIMI_CODICE = 5;
 export const LIMITE_CODICI_ORA = 5;
+// Codici per ora dallo stesso IP. Largo apposta: dietro una rete mobile molti utenti condividono l'IP.
+export const LIMITE_CODICI_ORA_IP = 10;
 
 // Mesi di conservazione dei dati del proprietario se la segnalazione non va avanti.
 // Nessun valore predefinito: va deciso (con un professionista) e impostato nell'ambiente.

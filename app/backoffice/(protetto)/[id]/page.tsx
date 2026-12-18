@@ -94,6 +94,8 @@ export default async function Dettaglio({
       <h2>Segnalatore</h2>
       <div className="scheda">
         <p>
+          <strong>{segnalatore.nome ?? "Nome non indicato"}</strong>
+          <br />
           <a href={`mailto:${segnalatore.email}`}>{segnalatore.email}</a> ·{" "}
           <a href={`tel:${segnalatore.cellulare}`}>{segnalatore.cellulare}</a>
         </p>
@@ -204,6 +206,12 @@ export default async function Dettaglio({
               <>
                 <p>
                   <strong>Intestatario:</strong> {pag.intestatario}
+                  {segnalatore.nome && (
+                    <>
+                      {" "}
+                      (segnalatore: {segnalatore.nome})
+                    </>
+                  )}
                   <br />
                   <strong>{pag.metodo === "paypal" ? "PayPal" : "IBAN"}:</strong> {datoPagamento(pag.ibanCifrato)}
                   <br />

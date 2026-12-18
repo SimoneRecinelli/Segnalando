@@ -25,6 +25,9 @@ export async function salvaDatiPagamento(token: string, formData: FormData) {
 
   if (!metodo) vai("Scegli come vuoi essere pagato.");
   if (intestatario.length < 3 || intestatario.length > 120) vai("Inserisci nome e cognome dell'intestatario.");
+  if (!/^[\p{L}\s'’.\-]+$/u.test(intestatario) || !/\p{L}+\s+\p{L}+/u.test(intestatario)) {
+    vai("Scrivi nome e cognome dell'intestatario, solo con lettere.");
+  }
 
   let valore: string;
   if (metodo === "bonifico") {

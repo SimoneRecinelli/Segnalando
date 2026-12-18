@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Icona } from "../icone";
+import { erroriPerCampo, passo1Schema, passo2Schema, passo3Schema } from "@/lib/validation";
 
 const TIPI = [
   ["appartamento", "Appartamento"],
@@ -22,6 +23,7 @@ type Dati = {
   haPostoAuto: boolean;
   haGiardino: boolean;
   note: string;
+  nome: string;
   email: string;
   cellulare: string;
   codice: string;
@@ -42,6 +44,7 @@ const iniziale: Dati = {
   haPostoAuto: false,
   haGiardino: false,
   note: "",
+  nome: "",
   email: "",
   cellulare: "",
   codice: "",
@@ -73,6 +76,31 @@ async function chiama(url: string, corpo: unknown) {
   const errore =
     typeof dati.errore === "string" ? dati.errore : "Qualcosa non ha funzionato. Riprova.";
   return { ok: r.ok, dati, errore };
+}
+
+type Campo = keyof Dati;
+
+const SCHEMA_DEL_CAMPO: Partial<Record<Campo, typeof passo1Schema | typeof passo2Schema | typeof passo3Schema>> = {
+  indirizzo: passo1Schema,
+  comune: passo1Schema,
+  cap: passo1Schema,
+  tipo: passo1Schema,
+  note: passo1Schema,
+  nome: passo2Schema,
+  email: passo2Schema,
+  cellulare: passo2Schema,
+  proprietarioNome: passo3Schema,
+  proprietarioTelefono: passo3Schema,
+  proprietarioEmail: passo3Schema,
+};
+
+function ErroreCampo({ id, messaggio }: { id: string; messaggio?: string }) {
+  if (!messaggio) return null;
+  return (
+    <span className="errore-campo" id={`${id}-errore`} role="alert">
+      {messaggio}
+    </span>
+  );
 }
 
 function Turnstile({ onToken }: { onToken: (token: string) => void }) {
@@ -123,8 +151,52 @@ export default function FormSegnalazione() {
   const [tsChiave, setTsChiave] = useState(0);
   const [esito, setEsito] = useState<{ linkStato: string; mailInviata: boolean } | null>(null);
 
-  const imposta = <K extends keyof Dati>(chiave: K, valore: Dati[K]) =>
+  const [erroriCampo, setErroriCampo] = useState<Record<string, string>>({});
+
+  const imposta = <K extends keyof Dati>(chiave: K, valore: Dati[K]) => {
     setD((prec) => ({ ...prec, [chiave]: valore }));
+    // Appena l'utente corregge, il messaggio di quel campo sparisce.
+    setErroriCampo((prec) => {
+      if (!prec[chiave]) return prec;
+      const { [chiave]: _tolto, ...resto } = prec;
+      return resto;
+    });
+  };
+
+  // Controllo del singolo campo quando lo si lascia (solo se e' stato compilato).
+  function controllaCampo(campo: Campo) {
+    const schema = SCHEMA_DEL_CAMPO[campo];
+    const valore = d[campo];
+    if (!schema || (typeof valore === "string" && !valore.trim())) return;
+    const messaggio = erroriPerCampo(schema, d)[campo];
+    if (messaggio) setErroriCampo((prec) => ({ ...prec, [campo]: messaggio }));
+  }
+
+  // Controlla un intero passo: mostra gli errori sotto i campi e dice se si puo' andare avanti.
+  function passoValido(schema: typeof passo1Schema | typeof passo2Schema | typeof passo3Schema) {
+    const errori = erroriPerCampo(schema, d);
+    setErroriCampo(errori);
+    const primo = Object.keys(errori)[0];
+    if (primo) {
+      document.getElementById(primo === "proprietarioNome" ? "pnome" : primo === "proprietarioTelefono" ? "ptel" : primo === "proprietarioEmail" ? "pmail" : primo)?.focus();
+      setErrore("Controlla i campi evidenziati.");
+      return false;
+    }
+    return true;
+  }
+
+  // Proprieta' comuni a ogni campo: errore collegato per i lettori di schermo e controllo all'uscita.
+  const attr = (campo: Campo, id: string = campo) => ({
+    id,
+    "aria-invalid": erroriCampo[campo] ? true : undefined,
+    "aria-describedby": erroriCampo[campo] ? `${id}-errore` : undefined,
+    onBlur: (e: React.FocusEvent<HTMLElement>) => {
+      // Se si esce dal campo premendo un pulsante, il controllo lo fa il pulsante: un messaggio che
+      // compare qui sposterebbe la pagina e il click finirebbe a vuoto.
+      if ((e.relatedTarget as HTMLElement | null)?.tagName === "BUTTON") return;
+      controllaCampo(campo);
+    },
+  });
 
   const haDatiProprietario = Boolean(
     d.proprietarioNome.trim() || d.proprietarioTelefono.trim() || d.proprietarioEmail.trim(),
@@ -132,14 +204,13 @@ export default function FormSegnalazione() {
 
   function avantiDaPasso1() {
     setErrore(null);
-    if (d.indirizzo.trim().length < 5) return setErrore("Inserisci l'indirizzo.");
-    if (d.comune.trim().length < 2) return setErrore("Inserisci il comune.");
-    if (!d.tipo) return setErrore("Scegli il tipo di immobile.");
+    if (!passoValido(passo1Schema)) return;
     setPasso(2);
   }
 
   async function inviaCodice() {
     setErrore(null);
+    if (!passoValido(passo2Schema)) return;
     setInCorso(true);
     const r = await chiama("/api/verifica", { email: d.email, turnstileToken: tsToken });
     setInCorso(false);
@@ -153,13 +224,17 @@ export default function FormSegnalazione() {
 
   function avantiDaPasso2() {
     setErrore(null);
-    if (!/^\d{6}$/.test(d.codice)) return setErrore("Inserisci il codice di 6 cifre ricevuto per mail.");
-    if (!d.cellulare.trim()) return setErrore("Inserisci il tuo cellulare.");
+    if (!passoValido(passo2Schema)) return;
+    if (!/^\d{6}$/.test(d.codice)) {
+      setErroriCampo({ codice: "Inserisci il codice di 6 cifre ricevuto per mail." });
+      return setErrore("Controlla i campi evidenziati.");
+    }
     setPasso(3);
   }
 
   async function invia() {
     setErrore(null);
+    if (!passoValido(passo3Schema)) return;
     if (haDatiProprietario && !d.dichiaraTitolo) {
       return setErrore("Per indicare i dati del proprietario devi dichiarare di poterli fornire.");
     }
@@ -224,21 +299,24 @@ export default function FormSegnalazione() {
         <section>
           <div className="campo">
             <label htmlFor="indirizzo">Indirizzo</label>
-            <input id="indirizzo" type="text" autoComplete="street-address" value={d.indirizzo}
+            <input {...attr("indirizzo")} type="text" autoComplete="street-address" maxLength={200} value={d.indirizzo}
               onChange={(e) => imposta("indirizzo", e.target.value)} />
+            <ErroreCampo id="indirizzo" messaggio={erroriCampo.indirizzo} />
           </div>
           <div className="campo">
             <label htmlFor="comune">Comune</label>
-            <input id="comune" type="text" value={d.comune} onChange={(e) => imposta("comune", e.target.value)} />
+            <input {...attr("comune")} type="text" autoComplete="address-level2" maxLength={100} value={d.comune} onChange={(e) => imposta("comune", e.target.value)} />
+            <ErroreCampo id="comune" messaggio={erroriCampo.comune} />
           </div>
           <div className="campo">
             <label htmlFor="cap">CAP (facoltativo)</label>
-            <input id="cap" type="text" inputMode="numeric" maxLength={5} value={d.cap}
+            <input {...attr("cap")} type="text" inputMode="numeric" autoComplete="postal-code" maxLength={5} value={d.cap}
               onChange={(e) => imposta("cap", e.target.value)} />
+            <ErroreCampo id="cap" messaggio={erroriCampo.cap} />
           </div>
           <div className="campo">
             <label htmlFor="tipo">Tipo di immobile</label>
-            <select id="tipo" value={d.tipo} onChange={(e) => imposta("tipo", e.target.value)}>
+            <select {...attr("tipo")} value={d.tipo} onChange={(e) => imposta("tipo", e.target.value)}>
               <option value="">Scegli…</option>
               {TIPI.map(([valore, etichetta]) => (
                 <option key={valore} value={valore}>
@@ -246,6 +324,7 @@ export default function FormSegnalazione() {
                 </option>
               ))}
             </select>
+            <ErroreCampo id="tipo" messaggio={erroriCampo.tipo} />
           </div>
           <fieldset className="campo">
             <legend>Pertinenze</legend>
@@ -268,8 +347,9 @@ export default function FormSegnalazione() {
           </fieldset>
           <div className="campo">
             <label htmlFor="note">Altre informazioni utili (facoltativo)</label>
-            <textarea id="note" rows={3} maxLength={1000} value={d.note}
+            <textarea {...attr("note")} rows={3} maxLength={1000} value={d.note}
               onChange={(e) => imposta("note", e.target.value)} />
+            <ErroreCampo id="note" messaggio={erroriCampo.note} />
             <span className="aiuto">Più dati utili ci dai, più può salire il compenso.</span>
           </div>
           <div className="azioni">
@@ -283,14 +363,23 @@ export default function FormSegnalazione() {
       {passo === 2 && (
         <section>
           <div className="campo">
+            <label htmlFor="nome">Nome e cognome</label>
+            <input {...attr("nome")} type="text" autoComplete="name" maxLength={120} value={d.nome}
+              onChange={(e) => imposta("nome", e.target.value)} />
+            <ErroreCampo id="nome" messaggio={erroriCampo.nome} />
+            <span className="aiuto">Servirà per il pagamento: l&apos;intestatario del conto deve essere chi segnala.</span>
+          </div>
+          <div className="campo">
             <label htmlFor="email">La tua mail</label>
-            <input id="email" type="email" autoComplete="email" value={d.email}
+            <input {...attr("email")} type="email" autoComplete="email" maxLength={200} value={d.email}
               onChange={(e) => imposta("email", e.target.value)} />
+            <ErroreCampo id="email" messaggio={erroriCampo.email} />
           </div>
           <div className="campo">
             <label htmlFor="cellulare">Il tuo cellulare</label>
-            <input id="cellulare" type="tel" autoComplete="tel" value={d.cellulare}
+            <input {...attr("cellulare")} type="tel" autoComplete="tel" maxLength={20} value={d.cellulare}
               onChange={(e) => imposta("cellulare", e.target.value)} />
+            <ErroreCampo id="cellulare" messaggio={erroriCampo.cellulare} />
             <span className="aiuto">Ti chiamiamo solo per questa segnalazione.</span>
           </div>
 
@@ -309,8 +398,9 @@ export default function FormSegnalazione() {
           {codiceInviato && (
             <div className="campo">
               <label htmlFor="codice">Codice ricevuto per mail</label>
-              <input id="codice" type="text" inputMode="numeric" maxLength={6} autoComplete="one-time-code"
+              <input {...attr("codice")} type="text" inputMode="numeric" maxLength={6} autoComplete="one-time-code"
                 value={d.codice} onChange={(e) => imposta("codice", e.target.value.replace(/\D/g, ""))} />
+              <ErroreCampo id="codice" messaggio={erroriCampo.codice} />
               <span className="aiuto">Controlla anche nello spam. Vale 15 minuti.</span>
             </div>
           )}
@@ -336,18 +426,21 @@ export default function FormSegnalazione() {
           </p>
           <div className="campo">
             <label htmlFor="pnome">Nome del proprietario</label>
-            <input id="pnome" type="text" value={d.proprietarioNome}
+            <input {...attr("proprietarioNome", "pnome")} type="text" maxLength={100} value={d.proprietarioNome}
               onChange={(e) => imposta("proprietarioNome", e.target.value)} />
+            <ErroreCampo id="pnome" messaggio={erroriCampo.proprietarioNome} />
           </div>
           <div className="campo">
             <label htmlFor="ptel">Telefono del proprietario</label>
-            <input id="ptel" type="tel" value={d.proprietarioTelefono}
+            <input {...attr("proprietarioTelefono", "ptel")} type="tel" maxLength={20} value={d.proprietarioTelefono}
               onChange={(e) => imposta("proprietarioTelefono", e.target.value)} />
+            <ErroreCampo id="ptel" messaggio={erroriCampo.proprietarioTelefono} />
           </div>
           <div className="campo">
             <label htmlFor="pmail">Mail del proprietario</label>
-            <input id="pmail" type="email" value={d.proprietarioEmail}
+            <input {...attr("proprietarioEmail", "pmail")} type="email" maxLength={200} value={d.proprietarioEmail}
               onChange={(e) => imposta("proprietarioEmail", e.target.value)} />
+            <ErroreCampo id="pmail" messaggio={erroriCampo.proprietarioEmail} />
           </div>
 
           {haDatiProprietario && (

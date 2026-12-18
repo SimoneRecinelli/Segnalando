@@ -36,6 +36,7 @@ export const metodoPagamento = pgEnum("metodo_pagamento", ["bonifico", "paypal"]
 export const segnalatori = pgTable("segnalatori", {
   id: uuid("id").primaryKey().defaultRandom(),
   email: text("email").notNull().unique(),
+  nome: text("nome"),
   cellulare: text("cellulare").notNull(),
   emailVerificataIl: timestamp("email_verificata_il", { withTimezone: true }),
   creatoIl: timestamp("creato_il", { withTimezone: true }).notNull().defaultNow(),
@@ -47,6 +48,7 @@ export const verificheEmail = pgTable("verifiche_email", {
   codiceHash: text("codice_hash").notNull(),
   scadenza: timestamp("scadenza", { withTimezone: true }).notNull(),
   tentativi: integer("tentativi").notNull().default(0),
+  ipHash: text("ip_hash"),
   creatoIl: timestamp("creato_il", { withTimezone: true }).notNull().defaultNow(),
 });
 
