@@ -188,6 +188,155 @@ export const de: Dizionario = {
     invitoTesto: "Melden Sie sich an oder erstellen Sie ein Konto, um alle Ihre Meldungen an einem Ort zu verfolgen.",
     invitoCta: "Anmelden oder Konto erstellen",
   },
+  nav: {
+    comeFunziona: "So funktioniert's",
+    perAgenzie: "Für Agenturen",
+    domande: "Fragen",
+    contatti: "Kontakt",
+    menu: "Menü",
+  },
+  metodo: {
+    titolo: "Unsere Methode, ohne Überraschungen",
+    intro: "Hier steht alles, was nach Ihrer Meldung passiert: wie viel Sie erhalten, wovon es abhängt und wann Sie bezahlt werden.",
+    passiTitolo: "Die Schritte",
+    compensoTitolo: "Wie viel Sie erhalten und wovon es abhängt",
+    compensoTesto: "Die Prämie liegt zwischen 500 und 1.000 €. Wir legen sie für jede Meldung danach fest, wie nützlich und vollständig Ihre Angaben sind, nicht nach dem Verkaufspreis. Sobald sie feststeht, sehen Sie sie auf der Statusseite.",
+    criteri: [
+      "Eine genaue Adresse mit Hausnummer und Postleitzahl.",
+      "Art der Immobilie und Stockwerk.",
+      "Zubehör: Keller, Garage, Stellplatz, Garten.",
+      "Nützliche Hinweise: seit wann sie zum Verkauf steht, ob ein Schild da ist, in welchem Zustand sie ist.",
+      "Die Kontaktdaten des Eigentümers, wenn Sie sie weitergeben dürfen: optional, sie können den Betrag erhöhen.",
+    ],
+    compensoNota: "Sie müssen niemanden überzeugen und der Agentur keinen Auftrag verschaffen: Davon hängt der Betrag nicht ab.",
+    pagamentoTitolo: "Wann und wie Sie bezahlt werden",
+    pagamentoPunti: [
+      "Nur wenn der Verkauf mit der Unterzeichnung des Kaufvertrags abgeschlossen wird.",
+      "Innerhalb von 15 Tagen nach dem Vertrag, wenn Sie uns Ihre Zahlungsdaten bereits gesendet haben; sonst innerhalb von 15 Tagen nach deren Eingang.",
+      "Per Überweisung oder PayPal auf ein Konto auf Ihren Namen: denselben Namen, den Sie in der Meldung angegeben haben.",
+      "Ihre Zahlungsdaten fragen wir erst dann ab, über einen persönlichen Link oder in Ihrem Konto.",
+    ],
+    nonFareTitolo: "Was Sie nicht tun müssen",
+    nonFare: [
+      "Den Eigentümer kontaktieren oder für uns über den Preis verhandeln.",
+      "Käufer suchen oder Besichtigungen begleiten.",
+      "Vereinbarungen mit dem Eigentümer oder der Agentur unterzeichnen.",
+    ],
+    nonFareNota: "Das sind Aufgaben von Immobilienmaklern: Darum kümmern sich unsere Partneragenturen.",
+    datiTitolo: "Ihre Daten und die des Eigentümers",
+    dati: [
+      "Wir fragen nur die Daten ab, die wir brauchen.",
+      "Ihre E-Mail wird mit einem Code bestätigt und Zahlungsdaten werden verschlüsselt gespeichert.",
+      "Die Daten des Eigentümers werden automatisch gelöscht, wenn die Meldung nicht weiterverfolgt wird.",
+      "An Partneragenturen geben wir nur die Daten weiter, die sie für die Meldung brauchen.",
+    ],
+    statiTitolo: "Der Status einer Meldung",
+    stati: [
+      {
+        nome: "Eingegangen",
+        testo: "Wir haben sie erhalten und prüfen sie.",
+      },
+      {
+        nome: "Kontaktiert",
+        testo: "Der Eigentümer wurde kontaktiert.",
+      },
+      {
+        nome: "Auftrag erteilt",
+        testo: "Der Eigentümer hat den Verkauf einer Partneragentur anvertraut.",
+      },
+      {
+        nome: "Vertrag unterzeichnet",
+        testo: "Der Verkauf ist abgeschlossen: Wir fragen Ihre Zahlungsdaten ab.",
+      },
+      {
+        nome: "Ausgezahlt",
+        testo: "Wir haben Ihnen die Prämie ausgezahlt.",
+      },
+    ],
+    cta: "Immobilie melden",
+  },
+  agenzie: {
+    titolo: "Für Agenturen",
+    intro: "Segnalando.it sammelt Meldungen über Immobilien, die verkauft werden, von Menschen, die sie aus der Nähe kennen, und gibt sie an Partneragenturen in der Gegend weiter.",
+    vantaggiTitolo: "Warum mit uns zusammenarbeiten",
+    vantaggi: [
+      {
+        titolo: "Geprüfte Meldungen",
+        testo: "Hinweisgeber bestätigen ihre E-Mail mit einem Code; Bot-Schutz und Sendelimits stoppen Spam.",
+      },
+      {
+        titolo: "Der Eigentümer bleibt bei Ihnen",
+        testo: "Hinweisgeber kontaktieren keine Eigentümer und verhandeln nicht: Die Beziehung zum Eigentümer führen Sie.",
+      },
+      {
+        titolo: "Ein einziger Ansprechpartner",
+        testo: "Wir prüfen jede Meldung, bevor wir sie weitergeben, und bleiben Ihr einziger Ansprechpartner.",
+      },
+      {
+        titolo: "Eigenes Portal",
+        testo: "Mit Ihrem Zugang sehen Sie jederzeit die zugewiesenen Meldungen und ihren Status.",
+      },
+    ],
+    comeTitolo: "So funktioniert die Zusammenarbeit",
+    come: [
+      "Sie kontaktieren uns und wir vereinbaren die Bedingungen.",
+      "Wir laden Sie ins Portal ein: Sie wählen Ihr Passwort über den erhaltenen Link.",
+      "Wir weisen Ihnen Meldungen aus Ihrer Gegend zu und geben die nützlichen Kontakte weiter.",
+      "Sie halten uns auf dem Laufenden: Den Status im Portal aktualisieren wir.",
+    ],
+    ctaTesto: "Sie möchten Partner werden? Schreiben Sie uns:",
+  },
+  faq: {
+    titolo: "Häufige Fragen",
+    voci: [
+      {
+        d: "Wie viel erhalte ich?",
+        r: "Zwischen 500 und 1.000 €, je nachdem, wie nützlich und vollständig Ihre Angaben sind. Die Kriterien stehen auf der Seite So funktioniert's.",
+      },
+      {
+        d: "Wann werde ich bezahlt?",
+        r: "Innerhalb von 15 Tagen nach Unterzeichnung des Kaufvertrags, wenn Sie uns Ihre Zahlungsdaten bereits gesendet haben; sonst innerhalb von 15 Tagen nach deren Eingang.",
+      },
+      {
+        d: "Muss ich mit dem Eigentümer sprechen?",
+        r: "Nein. Sie müssen ihn weder kontaktieren noch für uns verhandeln: Das übernimmt die Partneragentur.",
+      },
+      {
+        d: "Brauche ich ein Konto?",
+        r: "Nein. Sie können ohne Registrierung melden und den Status über den Link in der E-Mail verfolgen. Ein Konto ist optional und zeigt alle Ihre Meldungen an einem Ort.",
+      },
+      {
+        d: "Kann ich eine Immobilie melden, die mir oder einem Verwandten gehört?",
+        r: "[NOCH ZU ENTSCHEIDEN]",
+      },
+      {
+        d: "Und wenn die Immobilie schon bei einer Agentur zum Verkauf steht?",
+        r: "[NOCH ZU ENTSCHEIDEN]",
+      },
+      {
+        d: "Was passiert, wenn mehrere Personen dieselbe Immobilie melden?",
+        r: "[NOCH ZU ENTSCHEIDEN]",
+      },
+      {
+        d: "In welchen Gegenden sind Sie tätig?",
+        r: "[NOCH ZU ENTSCHEIDEN]",
+      },
+      {
+        d: "Muss ich die Prämie versteuern?",
+        r: "[MIT EINEM STEUERBERATER ZU KLÄREN]",
+      },
+      {
+        d: "Wie lasse ich meine Daten löschen?",
+        r: "Schreiben Sie uns an {mail}: Wir löschen sie, außer den Daten, die wir gesetzlich aufbewahren müssen.",
+      },
+    ],
+  },
+  contatti: {
+    titolo: "Kontakt",
+    intro: "Bei Fragen zu Meldungen, Zahlungen oder Ihren Daten schreiben Sie uns:",
+    agenzie: "Sie sind eine Agentur und möchten Partner werden? Schreiben Sie an dieselbe Adresse.",
+    avviso: "Wenn Sie wegen einer Meldung schreiben, geben Sie die Adresse der Immobilie an. Senden Sie uns niemals Passwörter oder Bankdaten per E-Mail.",
+  },
   stato: {
     titolo: "Status der Meldung",
     ricevutaIl: "Eingegangen am {data}",

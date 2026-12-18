@@ -188,6 +188,155 @@ export const fr: Dizionario = {
     invitoTesto: "Connectez-vous ou créez un compte pour suivre tous vos signalements au même endroit.",
     invitoCta: "Se connecter ou créer un compte",
   },
+  nav: {
+    comeFunziona: "Comment ça marche",
+    perAgenzie: "Pour les agences",
+    domande: "Questions",
+    contatti: "Contact",
+    menu: "Menu",
+  },
+  metodo: {
+    titolo: "Notre méthode, sans surprises",
+    intro: "Voici tout ce qui se passe après votre signalement : combien vous recevez, de quoi cela dépend et quand vous êtes payé.",
+    passiTitolo: "Les étapes",
+    compensoTitolo: "Combien vous recevez et de quoi cela dépend",
+    compensoTesto: "La récompense va de 500 à 1 000 €. Nous la fixons pour chaque signalement selon l'utilité et l'exhaustivité des informations fournies, et non selon le prix de vente. Dès qu'elle est fixée, vous la voyez sur la page de suivi.",
+    criteri: [
+      "Une adresse précise, avec numéro et code postal.",
+      "Le type de bien et l'étage.",
+      "Les annexes : cave, garage, place de parking, jardin.",
+      "Des remarques utiles : depuis quand il est en vente, s'il y a un panneau, son état.",
+      "Les coordonnées du propriétaire, si vous pouvez les communiquer : facultatives, elles peuvent augmenter le montant.",
+    ],
+    compensoNota: "Vous n'avez à convaincre personne ni à faire obtenir le mandat à l'agence : le montant n'en dépend pas.",
+    pagamentoTitolo: "Quand et comment vous êtes payé",
+    pagamentoPunti: [
+      "Uniquement si la vente est conclue par la signature de l'acte.",
+      "Dans les 15 jours suivant l'acte, si vous nous avez déjà envoyé vos données de paiement ; sinon dans les 15 jours suivant leur réception.",
+      "Par virement ou PayPal, sur un compte à votre nom : le même que celui indiqué dans le signalement.",
+      "Nous ne vous demandons vos données de paiement qu'à ce moment-là, via un lien personnel ou depuis votre espace.",
+    ],
+    nonFareTitolo: "Ce que vous n'avez pas à faire",
+    nonFare: [
+      "Contacter le propriétaire ou négocier le prix pour nous.",
+      "Chercher des acheteurs ou faire visiter.",
+      "Signer des accords avec le propriétaire ou l'agence.",
+    ],
+    nonFareNota: "Ces tâches reviennent aux agents immobiliers : nos agences partenaires s'en chargent.",
+    datiTitolo: "Vos données et celles du propriétaire",
+    dati: [
+      "Nous ne demandons que les données nécessaires.",
+      "Votre e-mail est vérifiée par un code et les données de paiement sont conservées chiffrées.",
+      "Les données du propriétaire sont supprimées automatiquement si le signalement n'aboutit pas.",
+      "Nous ne transmettons aux agences partenaires que les données nécessaires pour traiter le signalement.",
+    ],
+    statiTitolo: "Les étapes du signalement",
+    stati: [
+      {
+        nome: "Reçu",
+        testo: "Nous l'avons reçu et l'examinons.",
+      },
+      {
+        nome: "Contacté",
+        testo: "Le propriétaire a été contacté.",
+      },
+      {
+        nome: "Mandat",
+        testo: "Le propriétaire a confié la vente à une agence partenaire.",
+      },
+      {
+        nome: "Acte signé",
+        testo: "La vente est conclue : nous vous demandons vos données de paiement.",
+      },
+      {
+        nome: "Payé",
+        testo: "Nous vous avons versé la récompense.",
+      },
+    ],
+    cta: "Signaler un bien",
+  },
+  agenzie: {
+    titolo: "Pour les agences",
+    intro: "Segnalando.it recueille des signalements de biens à vendre auprès de personnes qui les connaissent de près et les transmet aux agences partenaires de la zone.",
+    vantaggiTitolo: "Pourquoi travailler avec nous",
+    vantaggi: [
+      {
+        titolo: "Signalements vérifiés",
+        testo: "Les signaleurs confirment leur e-mail par un code ; un contrôle anti-robot et des limites d'envoi bloquent le spam.",
+      },
+      {
+        titolo: "Le propriétaire reste le vôtre",
+        testo: "Les signaleurs ne contactent pas les propriétaires et ne négocient pas : la relation avec le propriétaire, c'est vous qui la gérez.",
+      },
+      {
+        titolo: "Un seul interlocuteur",
+        testo: "Nous examinons chaque signalement avant de vous le transmettre et restons votre unique contact.",
+      },
+      {
+        titolo: "Portail dédié",
+        testo: "Avec votre accès réservé, vous consultez à tout moment les signalements attribués et leur état.",
+      },
+    ],
+    comeTitolo: "Comment fonctionne le partenariat",
+    come: [
+      "Vous nous contactez et nous convenons des conditions.",
+      "Nous vous invitons au portail : vous choisissez votre mot de passe depuis le lien reçu.",
+      "Nous vous attribuons les signalements de votre zone et vous transmettons les contacts utiles.",
+      "Vous nous tenez informés : nous mettons à jour l'état dans le portail.",
+    ],
+    ctaTesto: "Vous souhaitez devenir partenaire ? Écrivez-nous :",
+  },
+  faq: {
+    titolo: "Questions fréquentes",
+    voci: [
+      {
+        d: "Combien vais-je recevoir ?",
+        r: "De 500 à 1 000 €, selon l'utilité et l'exhaustivité des informations fournies. Les critères sont sur la page Comment ça marche.",
+      },
+      {
+        d: "Quand serai-je payé ?",
+        r: "Dans les 15 jours suivant la signature de l'acte, si vous nous avez déjà envoyé vos données de paiement ; sinon dans les 15 jours suivant leur réception.",
+      },
+      {
+        d: "Dois-je parler au propriétaire ?",
+        r: "Non. Vous n'avez pas à le contacter ni à négocier pour nous : l'agence partenaire s'en charge.",
+      },
+      {
+        d: "Faut-il un compte ?",
+        r: "Non. Vous pouvez signaler sans vous inscrire et suivre l'avancement avec le lien reçu par e-mail. Le compte est facultatif et regroupe tous vos signalements.",
+      },
+      {
+        d: "Puis-je signaler un bien qui m'appartient ou à un proche ?",
+        r: "[À DÉCIDER]",
+      },
+      {
+        d: "Et si le bien est déjà en vente auprès d'une agence ?",
+        r: "[À DÉCIDER]",
+      },
+      {
+        d: "Que se passe-t-il si plusieurs personnes signalent le même bien ?",
+        r: "[À DÉCIDER]",
+      },
+      {
+        d: "Dans quelles zones intervenez-vous ?",
+        r: "[À DÉCIDER]",
+      },
+      {
+        d: "Dois-je déclarer la récompense ?",
+        r: "[À VÉRIFIER avec un expert-comptable]",
+      },
+      {
+        d: "Comment faire supprimer mes données ?",
+        r: "Écrivez-nous à {mail} : nous les supprimons, sauf celles que la loi nous oblige à conserver.",
+      },
+    ],
+  },
+  contatti: {
+    titolo: "Contact",
+    intro: "Pour toute question sur les signalements, les paiements ou vos données, écrivez-nous :",
+    agenzie: "Vous êtes une agence et souhaitez devenir partenaire ? Écrivez à la même adresse.",
+    avviso: "Si vous écrivez au sujet d'un signalement, indiquez l'adresse du bien. Ne nous envoyez jamais de mot de passe ni de coordonnées bancaires par e-mail.",
+  },
   stato: {
     titolo: "État du signalement",
     ricevutaIl: "Reçu le {data}",

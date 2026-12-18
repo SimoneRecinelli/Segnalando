@@ -1,7 +1,7 @@
 // Icone a tratto disegnate in SVG, per non aggiungere librerie. Ereditano colore e dimensione dal testo.
 type Props = { nome: NomeIcona; className?: string };
 
-export type NomeIcona = "mappa" | "agenzia" | "occhio" | "euro" | "lucchetto" | "freccia" | "spunta";
+export type NomeIcona = "mappa" | "agenzia" | "occhio" | "euro" | "lucchetto" | "freccia" | "spunta" | "croce" | "mail";
 
 const TRACCE: Record<NomeIcona, React.ReactNode> = {
   mappa: (
@@ -36,6 +36,13 @@ const TRACCE: Record<NomeIcona, React.ReactNode> = {
   ),
   freccia: <path d="M5 12h14M13 6l6 6-6 6" />,
   spunta: <path d="M5 12.5l4.5 4.5L19 7.5" />,
+  croce: <path d="M6.5 6.5l11 11M17.5 6.5l-11 11" />,
+  mail: (
+    <>
+      <rect x="3.5" y="5.5" width="17" height="13" rx="2.5" />
+      <path d="M4 7l8 6 8-6" />
+    </>
+  ),
 };
 
 export function Icona({ nome, className }: Props) {

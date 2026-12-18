@@ -1279,3 +1279,256 @@ body:has(.backoffice) .piede {
 .torna-home + h1 {
   margin-top: 0.9rem;
 }
+
+/* Menu del sito: a tendina su telefono, in fila su computer */
+.menu-in-fila {
+  display: none;
+}
+
+.menu-tendina {
+  order: 3;
+}
+
+.menu-tendina summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 12px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.menu-tendina summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu-tendina[open] summary {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.menu-tendina nav {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 1.25rem 1rem;
+  background: #fff;
+  border-bottom: 1px solid var(--bordo);
+  box-shadow: 0 12px 24px rgba(30, 53, 96, 0.12);
+}
+
+.voce-tendina {
+  padding: 0.8rem 0.2rem;
+  border-bottom: 1px solid var(--bordo);
+  color: var(--testo);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.voce-tendina.attiva {
+  color: var(--blu-scuro);
+  font-weight: 700;
+}
+
+.voce-tendina.accedi {
+  margin-top: 0.8rem;
+  border: 0;
+  border-radius: var(--raggio);
+  background: var(--blu-tenue);
+  color: var(--blu-scuro);
+  font-weight: 600;
+  text-align: center;
+}
+
+@media (max-width: 51.99rem) {
+  /* Su telefono "Accedi" sta nella tendina: in testata restano lingua e menu */
+  .testata-accedi {
+    display: none;
+  }
+}
+
+@media (min-width: 52rem) {
+  .testata-interno {
+    max-width: 64rem;
+  }
+
+  .menu-tendina {
+    display: none;
+  }
+
+  .menu-in-fila {
+    display: flex;
+    gap: 1.3rem;
+    margin-right: 0.8rem;
+  }
+
+  .voce-menu {
+    color: #d6deec;
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 0.2rem 0;
+    border-bottom: 2px solid transparent;
+  }
+
+  .voce-menu:hover {
+    color: #fff;
+  }
+
+  .voce-menu.attiva {
+    color: #fff;
+    border-bottom-color: var(--accent);
+  }
+}
+
+/* Pagine informative */
+.hero-testo h1 {
+  margin-top: 0.2rem;
+}
+
+.hero-testo p {
+  margin-bottom: 0;
+}
+
+.lista-croci .icona {
+  color: var(--errore);
+}
+
+.cronologia-spiegata li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.cronologia-spiegata strong {
+  color: var(--blu-scuro);
+}
+
+.cronologia-spiegata span {
+  font-size: 0.93rem;
+  color: var(--testo-tenue);
+}
+
+.griglia-schede {
+  display: grid;
+  gap: 0 0.8rem;
+}
+
+@media (min-width: 40rem) {
+  .griglia-schede {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.scheda-vantaggio {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0.4rem 0;
+}
+
+.scheda-vantaggio strong {
+  color: var(--blu-scuro);
+}
+
+.scheda-vantaggio p {
+  margin: 0;
+}
+
+.passi-numerati {
+  counter-reset: passo;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.passi-numerati li {
+  counter-increment: passo;
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+}
+
+.passi-numerati li::before {
+  content: counter(passo);
+  flex-shrink: 0;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: var(--blu);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.faq {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.faq-voce {
+  background: #fff;
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  padding: 0 1rem;
+}
+
+.faq-voce summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.95rem 1.6rem 0.95rem 0;
+  font-weight: 600;
+  color: var(--blu-scuro);
+  position: relative;
+}
+
+.faq-voce summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-voce summary::after {
+  content: "+";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--blu);
+}
+
+.faq-voce[open] summary::after {
+  content: "−";
+}
+
+.faq-voce p {
+  margin: 0 0 1rem;
+  color: var(--testo-tenue);
+}
+
+.contatto-mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--blu-scuro);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.contatto-mail:hover {
+  text-decoration: underline;
+}

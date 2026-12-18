@@ -187,6 +187,155 @@ export const en: Dizionario = {
     invitoTesto: "Log in or create an account to follow all your reports in one place.",
     invitoCta: "Log in or create an account",
   },
+  nav: {
+    comeFunziona: "How it works",
+    perAgenzie: "For agencies",
+    domande: "FAQ",
+    contatti: "Contact",
+    menu: "Menu",
+  },
+  metodo: {
+    titolo: "Our method, no surprises",
+    intro: "Here's everything that happens after you report a property: how much you receive, what it depends on and when you get paid.",
+    passiTitolo: "The steps",
+    compensoTitolo: "How much you receive and what it depends on",
+    compensoTesto: "The reward ranges from €500 to €1,000. We set it for each report based on how useful and complete your information is, not on the sale price. As soon as we set it, you'll see it on the status page.",
+    criteri: [
+      "An exact address, with house number and postcode.",
+      "Type of property and floor.",
+      "Extras: cellar, garage, parking space, garden.",
+      "Useful notes: how long it's been for sale, whether there's a sign, what condition it's in.",
+      "The owner's contact details, if you can share them: optional, and they can increase the amount.",
+    ],
+    compensoNota: "You don't need to persuade anyone or get the agency the listing: the amount doesn't depend on that.",
+    pagamentoTitolo: "When and how you get paid",
+    pagamentoPunti: [
+      "Only if the sale is completed with the signing of the deed.",
+      "Within 15 days of the deed, if you've already sent us your payment details; otherwise within 15 days of receiving them.",
+      "By bank transfer or PayPal, to an account in your name: the same name you gave in your report.",
+      "We only ask for your payment details at that point, via a personal link or from your account.",
+    ],
+    nonFareTitolo: "What you don't need to do",
+    nonFare: [
+      "Contact the owner or negotiate the price on our behalf.",
+      "Look for buyers or show people around.",
+      "Sign agreements with the owner or the agency.",
+    ],
+    nonFareNota: "These are tasks for estate agents: our partner agencies take care of them.",
+    datiTitolo: "Your data and the owner's",
+    dati: [
+      "We only ask for the data we need.",
+      "Your email is verified with a code and payment details are stored encrypted.",
+      "The owner's data is deleted automatically if the report doesn't go ahead.",
+      "We only pass on to partner agencies the data they need to work on the report.",
+    ],
+    statiTitolo: "Report statuses",
+    stati: [
+      {
+        nome: "Received",
+        testo: "We've received it and are assessing it.",
+      },
+      {
+        nome: "Contacted",
+        testo: "The owner has been contacted.",
+      },
+      {
+        nome: "Listing agreed",
+        testo: "The owner has entrusted the sale to a partner agency.",
+      },
+      {
+        nome: "Deed signed",
+        testo: "The sale is complete: we'll ask for your payment details.",
+      },
+      {
+        nome: "Paid",
+        testo: "We've paid you the reward.",
+      },
+    ],
+    cta: "Report a property",
+  },
+  agenzie: {
+    titolo: "For agencies",
+    intro: "Segnalando.it collects reports of properties for sale from people who know them first-hand and passes them on to partner agencies in the area.",
+    vantaggiTitolo: "Why work with us",
+    vantaggi: [
+      {
+        titolo: "Verified reports",
+        testo: "Reporters confirm their email with a code; an anti-bot check and sending limits stop spam.",
+      },
+      {
+        titolo: "The owner stays yours",
+        testo: "Reporters don't contact owners or negotiate: you manage the relationship with the owner.",
+      },
+      {
+        titolo: "A single point of contact",
+        testo: "We assess every report before passing it on and remain your only point of contact.",
+      },
+      {
+        titolo: "Dedicated portal",
+        testo: "With your private access you can check the reports assigned to you and their status at any time.",
+      },
+    ],
+    comeTitolo: "How the partnership works",
+    come: [
+      "You contact us and we agree on the terms.",
+      "We invite you to the portal: you choose your password from the link you receive.",
+      "We assign you reports in your area and pass on the useful contacts.",
+      "You keep us updated: we update the status in the portal.",
+    ],
+    ctaTesto: "Want to become a partner? Write to us:",
+  },
+  faq: {
+    titolo: "Frequently asked questions",
+    voci: [
+      {
+        d: "How much will I receive?",
+        r: "From €500 to €1,000, depending on how useful and complete your information is. The criteria are on the How it works page.",
+      },
+      {
+        d: "When will I be paid?",
+        r: "Within 15 days of the deed being signed, if you've already sent us your payment details; otherwise within 15 days of receiving them.",
+      },
+      {
+        d: "Do I have to talk to the owner?",
+        r: "No. You don't need to contact them or negotiate on our behalf: the partner agency takes care of that.",
+      },
+      {
+        d: "Do I need an account?",
+        r: "No. You can report without signing up and track the status with the link you receive by email. An account is optional and shows all your reports in one place.",
+      },
+      {
+        d: "Can I report a property I or a relative own?",
+        r: "[TO BE DECIDED]",
+      },
+      {
+        d: "What if the property is already on sale with an agency?",
+        r: "[TO BE DECIDED]",
+      },
+      {
+        d: "What happens if several people report the same property?",
+        r: "[TO BE DECIDED]",
+      },
+      {
+        d: "Which areas do you cover?",
+        r: "[TO BE DECIDED]",
+      },
+      {
+        d: "Do I have to declare the reward?",
+        r: "[TO BE CHECKED with an accountant]",
+      },
+      {
+        d: "How can I have my data deleted?",
+        r: "Write to us at {mail}: we'll delete it, except for anything we're legally required to keep.",
+      },
+    ],
+  },
+  contatti: {
+    titolo: "Contact",
+    intro: "For questions about reports, payments or your data, write to us:",
+    agenzie: "Are you an agency and want to become a partner? Write to the same address.",
+    avviso: "If you're writing about a report, include the property's address. Never send us passwords or bank details by email.",
+  },
   stato: {
     titolo: "Report status",
     ricevutaIl: "Received on {data}",

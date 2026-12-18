@@ -188,6 +188,155 @@ export const it = {
     invitoTesto: "Accedi o crea un account per seguire tutte le tue segnalazioni in un unico posto.",
     invitoCta: "Accedi o crea un account",
   },
+  nav: {
+    comeFunziona: "Come funziona",
+    perAgenzie: "Per le agenzie",
+    domande: "Domande",
+    contatti: "Contatti",
+    menu: "Menu",
+  },
+  metodo: {
+    titolo: "Il nostro metodo, senza sorprese",
+    intro: "Qui trovi tutto quello che succede dopo la tua segnalazione: quanto ricevi, da cosa dipende e quando vieni pagato.",
+    passiTitolo: "I passaggi",
+    compensoTitolo: "Quanto ricevi e da cosa dipende",
+    compensoTesto: "Il compenso va da 500 a 1.000 €. Lo stabiliamo per ogni segnalazione in base a quanto sono utili e completi i dati che ci dai, non al prezzo di vendita. Appena lo stabiliamo lo vedi nella pagina di stato.",
+    criteri: [
+      "Indirizzo preciso, con numero civico e CAP.",
+      "Tipo di immobile e piano.",
+      "Pertinenze: cantina, box, posto auto, giardino.",
+      "Note utili: da quanto è in vendita, se c'è un cartello, in che condizioni è.",
+      "Il contatto del proprietario, se puoi fornirlo: è facoltativo e può far salire l'importo.",
+    ],
+    compensoNota: "Non devi convincere nessuno né far ottenere l'incarico all'agenzia: l'importo non dipende da questo.",
+    pagamentoTitolo: "Quando e come vieni pagato",
+    pagamentoPunti: [
+      "Solo se la vendita si conclude con la firma dell'atto.",
+      "Entro 15 giorni dall'atto, se ci hai già inviato i dati di pagamento; altrimenti entro 15 giorni da quando li riceviamo.",
+      "Con bonifico o PayPal, su un conto intestato a te: lo stesso nome che hai indicato nella segnalazione.",
+      "I dati di pagamento te li chiediamo solo a quel punto, con un link personale o dalla tua area.",
+    ],
+    nonFareTitolo: "Cosa non devi fare",
+    nonFare: [
+      "Contattare il proprietario o trattare il prezzo per nostro conto.",
+      "Cercare acquirenti o accompagnare visite.",
+      "Firmare accordi con il proprietario o con l'agenzia.",
+    ],
+    nonFareNota: "Sono attività che spettano agli agenti immobiliari: se ne occupano le agenzie partner.",
+    datiTitolo: "I tuoi dati e quelli del proprietario",
+    dati: [
+      "Chiediamo solo i dati che servono.",
+      "La tua mail è verificata con un codice e i dati di pagamento sono conservati cifrati.",
+      "I dati del proprietario vengono cancellati automaticamente se la segnalazione non va avanti.",
+      "Alle agenzie partner passiamo solo i dati necessari per lavorare la segnalazione.",
+    ],
+    statiTitolo: "Gli stati della segnalazione",
+    stati: [
+      {
+        nome: "Ricevuta",
+        testo: "L'abbiamo ricevuta e la stiamo valutando.",
+      },
+      {
+        nome: "Contattato",
+        testo: "Il proprietario è stato contattato.",
+      },
+      {
+        nome: "Incarico",
+        testo: "Il proprietario ha affidato la vendita a un'agenzia partner.",
+      },
+      {
+        nome: "Atto firmato",
+        testo: "La vendita è conclusa: ti chiediamo i dati per il pagamento.",
+      },
+      {
+        nome: "Pagato",
+        testo: "Ti abbiamo pagato il compenso.",
+      },
+    ],
+    cta: "Segnala un immobile",
+  },
+  agenzie: {
+    titolo: "Per le agenzie",
+    intro: "Segnalando.it raccoglie segnalazioni di immobili in vendita da persone che li conoscono da vicino e le passa alle agenzie partner della zona.",
+    vantaggiTitolo: "Perché collaborare con noi",
+    vantaggi: [
+      {
+        titolo: "Segnalazioni verificate",
+        testo: "Chi segnala conferma la propria mail con un codice; controllo anti-bot e limiti di invio fermano lo spam.",
+      },
+      {
+        titolo: "Il proprietario resta vostro",
+        testo: "I segnalatori non contattano i proprietari e non trattano: il rapporto con il proprietario lo gestite voi.",
+      },
+      {
+        titolo: "Un solo interlocutore",
+        testo: "Valutiamo ogni segnalazione prima di passarvela e restiamo il vostro unico punto di contatto.",
+      },
+      {
+        titolo: "Portale dedicato",
+        testo: "Con l'accesso riservato consultate quando volete le segnalazioni assegnate e il loro stato.",
+      },
+    ],
+    comeTitolo: "Come funziona la collaborazione",
+    come: [
+      "Ci contattate e concordiamo le condizioni.",
+      "Vi invitiamo al portale: scegliete la password dal link che ricevete.",
+      "Vi assegniamo le segnalazioni della vostra zona e vi passiamo i contatti utili.",
+      "Ci aggiornate sull'andamento: lo stato nel portale lo aggiorniamo noi.",
+    ],
+    ctaTesto: "Volete diventare partner? Scriveteci:",
+  },
+  faq: {
+    titolo: "Domande frequenti",
+    voci: [
+      {
+        d: "Quanto ricevo?",
+        r: "Da 500 a 1.000 €, in base a quanto sono utili e completi i dati che ci dai. I criteri sono nella pagina Come funziona.",
+      },
+      {
+        d: "Quando vengo pagato?",
+        r: "Entro 15 giorni dalla firma dell'atto, se ci hai già inviato i dati di pagamento; altrimenti entro 15 giorni da quando li riceviamo.",
+      },
+      {
+        d: "Devo parlare con il proprietario?",
+        r: "No. Non devi contattarlo né trattare per nostro conto: se ne occupa l'agenzia partner.",
+      },
+      {
+        d: "Serve un account?",
+        r: "No. Puoi segnalare senza registrarti e seguire lo stato con il link che ricevi per mail. L'account è facoltativo e ti fa vedere tutte le tue segnalazioni in un posto solo.",
+      },
+      {
+        d: "Posso segnalare un immobile mio o di un parente?",
+        r: "[DA DECIDERE]",
+      },
+      {
+        d: "E se l'immobile è già in vendita con un'agenzia?",
+        r: "[DA DECIDERE]",
+      },
+      {
+        d: "Cosa succede se lo stesso immobile viene segnalato da più persone?",
+        r: "[DA DECIDERE]",
+      },
+      {
+        d: "In quali zone operate?",
+        r: "[DA DECIDERE]",
+      },
+      {
+        d: "Il compenso va dichiarato?",
+        r: "[DA VERIFICARE con il commercialista]",
+      },
+      {
+        d: "Come faccio a cancellare i miei dati?",
+        r: "Scrivici a {mail}: li cancelliamo, salvo quelli che siamo tenuti a conservare per legge.",
+      },
+    ],
+  },
+  contatti: {
+    titolo: "Contatti",
+    intro: "Per domande sulle segnalazioni, sui pagamenti o sui tuoi dati scrivici:",
+    agenzie: "Sei un'agenzia e vuoi diventare partner? Scrivici allo stesso indirizzo.",
+    avviso: "Se ci scrivi per una segnalazione, indica l'indirizzo dell'immobile. Non mandarci mai password o dati del conto per mail.",
+  },
   stato: {
     titolo: "Stato della segnalazione",
     ricevutaIl: "Ricevuta il {data}",

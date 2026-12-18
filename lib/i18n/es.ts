@@ -187,6 +187,155 @@ export const es: Dizionario = {
     invitoTesto: "Inicia sesión o crea una cuenta para seguir todos tus avisos en un solo sitio.",
     invitoCta: "Iniciar sesión o crear una cuenta",
   },
+  nav: {
+    comeFunziona: "Cómo funciona",
+    perAgenzie: "Para agencias",
+    domande: "Preguntas",
+    contatti: "Contacto",
+    menu: "Menú",
+  },
+  metodo: {
+    titolo: "Nuestro método, sin sorpresas",
+    intro: "Aquí tienes todo lo que pasa después de tu aviso: cuánto recibes, de qué depende y cuándo te pagamos.",
+    passiTitolo: "Los pasos",
+    compensoTitolo: "Cuánto recibes y de qué depende",
+    compensoTesto: "La recompensa va de 500 a 1.000 €. La fijamos para cada aviso según lo útiles y completos que sean los datos que nos das, no según el precio de venta. En cuanto la fijamos, la ves en la página de estado.",
+    criteri: [
+      "Una dirección precisa, con número y código postal.",
+      "El tipo de inmueble y la planta.",
+      "Los anexos: trastero, garaje, plaza de aparcamiento, jardín.",
+      "Notas útiles: desde cuándo está en venta, si hay un cartel, en qué estado está.",
+      "El contacto del propietario, si puedes facilitarlo: es opcional y puede subir el importe.",
+    ],
+    compensoNota: "No tienes que convencer a nadie ni conseguir el encargo para la agencia: el importe no depende de eso.",
+    pagamentoTitolo: "Cuándo y cómo te pagamos",
+    pagamentoPunti: [
+      "Solo si la venta se cierra con la firma de la escritura.",
+      "En los 15 días siguientes a la escritura, si ya nos has enviado tus datos de pago; si no, en los 15 días siguientes a recibirlos.",
+      "Por transferencia o PayPal, a una cuenta a tu nombre: el mismo que indicaste en el aviso.",
+      "Te pedimos los datos de pago solo en ese momento, con un enlace personal o desde tu área.",
+    ],
+    nonFareTitolo: "Lo que no tienes que hacer",
+    nonFare: [
+      "Contactar con el propietario ni negociar el precio por nosotros.",
+      "Buscar compradores ni enseñar el inmueble.",
+      "Firmar acuerdos con el propietario o con la agencia.",
+    ],
+    nonFareNota: "Son tareas de los agentes inmobiliarios: se encargan nuestras agencias colaboradoras.",
+    datiTitolo: "Tus datos y los del propietario",
+    dati: [
+      "Solo pedimos los datos necesarios.",
+      "Tu correo se verifica con un código y los datos de pago se guardan cifrados.",
+      "Los datos del propietario se borran automáticamente si el aviso no sigue adelante.",
+      "A las agencias colaboradoras solo les pasamos los datos necesarios para trabajar el aviso.",
+    ],
+    statiTitolo: "Los estados del aviso",
+    stati: [
+      {
+        nome: "Recibido",
+        testo: "Lo hemos recibido y lo estamos valorando.",
+      },
+      {
+        nome: "Contactado",
+        testo: "Se ha contactado con el propietario.",
+      },
+      {
+        nome: "Encargo",
+        testo: "El propietario ha confiado la venta a una agencia colaboradora.",
+      },
+      {
+        nome: "Escritura firmada",
+        testo: "La venta se ha cerrado: te pedimos los datos de pago.",
+      },
+      {
+        nome: "Pagado",
+        testo: "Te hemos pagado la recompensa.",
+      },
+    ],
+    cta: "Avisar de un inmueble",
+  },
+  agenzie: {
+    titolo: "Para agencias",
+    intro: "Segnalando.it recoge avisos de inmuebles en venta de personas que los conocen de cerca y los pasa a las agencias colaboradoras de la zona.",
+    vantaggiTitolo: "Por qué colaborar con nosotros",
+    vantaggi: [
+      {
+        titolo: "Avisos verificados",
+        testo: "Quien avisa confirma su correo con un código; el control antibots y los límites de envío frenan el spam.",
+      },
+      {
+        titolo: "El propietario sigue siendo vuestro",
+        testo: "Los informantes no contactan con los propietarios ni negocian: la relación con el propietario la gestionáis vosotros.",
+      },
+      {
+        titolo: "Un único interlocutor",
+        testo: "Valoramos cada aviso antes de pasároslo y seguimos siendo vuestro único contacto.",
+      },
+      {
+        titolo: "Portal propio",
+        testo: "Con el acceso reservado consultáis cuando queráis los avisos asignados y su estado.",
+      },
+    ],
+    comeTitolo: "Cómo funciona la colaboración",
+    come: [
+      "Nos contactáis y acordamos las condiciones.",
+      "Os invitamos al portal: elegís la contraseña desde el enlace que recibís.",
+      "Os asignamos los avisos de vuestra zona y os pasamos los contactos útiles.",
+      "Nos mantenéis al día: el estado en el portal lo actualizamos nosotros.",
+    ],
+    ctaTesto: "¿Queréis ser colaboradores? Escribidnos:",
+  },
+  faq: {
+    titolo: "Preguntas frecuentes",
+    voci: [
+      {
+        d: "¿Cuánto recibo?",
+        r: "De 500 a 1.000 €, según lo útiles y completos que sean los datos que nos das. Los criterios están en la página Cómo funciona.",
+      },
+      {
+        d: "¿Cuándo me pagáis?",
+        r: "En los 15 días siguientes a la firma de la escritura, si ya nos has enviado tus datos de pago; si no, en los 15 días siguientes a recibirlos.",
+      },
+      {
+        d: "¿Tengo que hablar con el propietario?",
+        r: "No. No tienes que contactar con él ni negociar por nosotros: se encarga la agencia colaboradora.",
+      },
+      {
+        d: "¿Necesito una cuenta?",
+        r: "No. Puedes avisar sin registrarte y seguir el estado con el enlace que recibes por correo. La cuenta es opcional y reúne todos tus avisos en un solo sitio.",
+      },
+      {
+        d: "¿Puedo avisar de un inmueble mío o de un familiar?",
+        r: "[POR DECIDIR]",
+      },
+      {
+        d: "¿Y si el inmueble ya está en venta con una agencia?",
+        r: "[POR DECIDIR]",
+      },
+      {
+        d: "¿Qué pasa si varias personas avisan del mismo inmueble?",
+        r: "[POR DECIDIR]",
+      },
+      {
+        d: "¿En qué zonas trabajáis?",
+        r: "[POR DECIDIR]",
+      },
+      {
+        d: "¿Tengo que declarar la recompensa?",
+        r: "[POR VERIFICAR con un asesor fiscal]",
+      },
+      {
+        d: "¿Cómo borro mis datos?",
+        r: "Escríbenos a {mail}: los borramos, salvo los que la ley nos obliga a conservar.",
+      },
+    ],
+  },
+  contatti: {
+    titolo: "Contacto",
+    intro: "Para preguntas sobre avisos, pagos o tus datos, escríbenos:",
+    agenzie: "¿Eres una agencia y quieres ser colaboradora? Escribe a la misma dirección.",
+    avviso: "Si nos escribes por un aviso, indica la dirección del inmueble. Nunca nos envíes contraseñas ni datos bancarios por correo.",
+  },
   stato: {
     titolo: "Estado del aviso",
     ricevutaIl: "Recibido el {data}",

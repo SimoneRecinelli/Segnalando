@@ -21,3 +21,7 @@ export function aggiungiMesi(data: Date, mesi: number): Date {
   d.setMonth(d.getMonth() + mesi);
   return d;
 }
+
+// Mail pubblicata nella pagina Contatti e nelle domande frequenti.
+// PUNTO APERTO: indirizzo di prova, funzionera' solo dopo aver collegato segnalando.it e creato la casella.
+export const MAIL_CONTATTI = "info@segnalando.it";
