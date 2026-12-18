@@ -8,7 +8,7 @@ export default async function Accedi({ searchParams }: { searchParams: Promise<{
   async function accedi(formData: FormData) {
     "use server";
     const email = String(formData.get("email") ?? "").trim().toLowerCase();
-    await signIn("resend", { email, redirectTo: "/backoffice" });
+    await signIn("resend", { email, redirectTo: "/backoffice/cruscotto" });
   }
 
   return (
